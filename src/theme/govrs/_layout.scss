@@ -687,6 +687,16 @@ body.cms-ui {
   }
 }
 
+.procergs-footer-wrapper .govrs-footer .govrs-footer__header > a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.procergs-footer-wrapper .govrs-footer .govrs-footer__header > a:hover,
+.procergs-footer-wrapper .govrs-footer .govrs-footer__header > a:focus-visible {
+  text-decoration: underline;
+}
+
 body:is(.public-ui, .cms-ui) .global-blocks-region-header {
   box-sizing: border-box;
   padding-block-start: var(--procergs-header-layout-inset-top, 0px);

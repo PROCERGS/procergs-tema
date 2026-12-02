@@ -1,13 +1,94 @@
 import messages from './messages';
 
-const FooterBlockSchema = ({ intl }) => ({
+const destination = (title) => ({
+  title,
+  widget: 'object_browser',
+  mode: 'link',
+  allowExternals: true,
+});
+
+const list = (title, addMessage, properties, required = []) => ({
+  title,
+  widget: 'object_list',
+  schema: {
+    title,
+    addMessage,
+    fieldsets: [
+      { id: 'default', title: 'Conteúdo', fields: Object.keys(properties) },
+    ],
+    properties,
+    required,
+  },
+});
+
+const columnsField = list('Colunas', 'Adicionar coluna', {
+  sections: list(
+    'Seções',
+    'Adicionar seção',
+    {
+      title: { title: 'Título da seção' },
+      destination: destination('Destino do título (opcional)'),
+      items: list(
+        'Links',
+        'Adicionar link',
+        {
+          title: { title: 'Texto do link' },
+          destination: destination('Destino do link'),
+        },
+        ['title', 'destination'],
+      ),
+    },
+    ['title'],
+  ),
+});
+
+const columnsEditor = (columns = []) => ({
+  ...columnsField,
+  schemaExtender: (schema, column) => {
+    const choices = columns.flatMap((other, index) =>
+      other['@id'] === column['@id']
+        ? []
+        : [[other['@id'], `Coluna ${index + 1}`]],
+    );
+    if (!choices.length) return schema;
+
+    const sections = schema.properties.sections;
+    return {
+      ...schema,
+      properties: {
+        ...schema.properties,
+        sections: {
+          ...sections,
+          schemaExtender: (sectionSchema) => ({
+            ...sectionSchema,
+            fieldsets: [
+              {
+                ...sectionSchema.fieldsets[0],
+                fields: [...sectionSchema.fieldsets[0].fields, 'moveToColumn'],
+              },
+            ],
+            properties: {
+              ...sectionSchema.properties,
+              moveToColumn: {
+                title: 'Mover para outra coluna',
+                choices,
+              },
+            },
+          }),
+        },
+      },
+    };
+  },
+});
+
+const FooterBlockSchema = ({ intl, data }) => ({
   title: intl.formatMessage(messages.footer),
   description: intl.formatMessage(messages.description),
   fieldsets: [
     {
       id: 'default',
-      title: intl.formatMessage(messages.default),
-      fields: [],
+      title: 'Links do rodapé',
+      fields: data?.customLinks ? ['customLinks', 'columns'] : ['customLinks'],
     },
     {
       id: 'behavior',
@@ -16,6 +97,13 @@ const FooterBlockSchema = ({ intl }) => ({
     },
   ],
   properties: {
+    customLinks: {
+      title: 'Personalizar links',
+      description: 'Desative para usar os links da navegação do site.',
+      type: 'boolean',
+      default: false,
+    },
+    columns: columnsEditor(data?.columns),
     allowOverlay: {
       title: intl.formatMessage(messages.allowOverlay),
       description:

@@ -378,7 +378,7 @@ msgstr "Rodapé GovRS"
 #. Default: "This is the site footer, exclusive to this region. Links and credits use the existing theme sources."
 #: govrs/blocks/globalFooter/messages
 msgid "GovRS footer description"
-msgstr "Este é o rodapé atual do site, exclusivo desta região. Links e créditos continuam vindo das fontes já usadas pelo tema."
+msgstr "As alterações neste rodapé se aplicam a todas as páginas do site."
 
 #. Default: "GovRS header"
 #: govrs/blocks/globalHeader/messages
