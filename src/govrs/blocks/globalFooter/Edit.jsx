@@ -8,6 +8,31 @@ import { withBlockExtensions } from '@plone/volto/helpers/Extensions';
 import FooterBlockSchema from './schema';
 import { ProcergsGlobalFooterBlock } from '../../components/Footer/Footer';
 
+const moveFooterSection = (columns) => {
+  for (const column of columns) {
+    const section = column.sections?.find((item) => item.moveToColumn);
+    if (!section) continue;
+
+    const { moveToColumn, ...movedSection } = section;
+    const target = columns.find((item) => item['@id'] === moveToColumn);
+    if (!target || target === column) return columns;
+
+    return columns.map((item) => {
+      if (item === column) {
+        return {
+          ...item,
+          sections: item.sections.filter((entry) => entry !== section),
+        };
+      }
+      if (item === target) {
+        return { ...item, sections: [...(item.sections || []), movedSection] };
+      }
+      return item;
+    });
+  }
+  return columns;
+};
+
 const FooterBlockEdit = (props) => {
   const {
     block,
@@ -32,7 +57,7 @@ const FooterBlockEdit = (props) => {
           onChangeField={(id, value) => {
             onChangeBlock(block, {
               ...data,
-              [id]: value,
+              [id]: id === 'columns' ? moveFooterSection(value) : value,
             });
           }}
           onChangeBlock={onChangeBlock}

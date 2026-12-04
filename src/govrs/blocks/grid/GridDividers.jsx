@@ -10,6 +10,7 @@ import { Grid } from 'semantic-ui-react';
 import { Divisor } from '@procergs/react-govrs-ds';
 import DefaultEditBlockWrapper from '@plone/volto/components/manage/Blocks/Container/EditBlockWrapper';
 import { normalizeDivisor } from '../divisor/normalizeDivisor';
+import EmptyGridColumn from './EmptyGridColumn';
 import { getGridDividerVisibility } from './getGridDividerVisibility';
 
 const GridDividersContext = createContext(null);
@@ -105,11 +106,17 @@ export const GridViewColumn = ({ children }) => (
 
 GridViewColumn.propTypes = { children: PropTypes.node };
 
-export const GridEditBlockWrapper = ({ children, ...props }) => (
-  <DefaultEditBlockWrapper {...props}>
-    {children}
-    <GridColumnDivider />
-  </DefaultEditBlockWrapper>
-);
+export const GridEditBlockWrapper = ({ children, ...props }) =>
+  props.blockProps.type === 'empty' ? (
+    <EmptyGridColumn {...props} />
+  ) : (
+    <DefaultEditBlockWrapper {...props}>
+      {children}
+      <GridColumnDivider />
+    </DefaultEditBlockWrapper>
+  );
 
-GridEditBlockWrapper.propTypes = { children: PropTypes.node };
+GridEditBlockWrapper.propTypes = {
+  blockProps: PropTypes.shape({ type: PropTypes.string }).isRequired,
+  children: PropTypes.node,
+};

@@ -38,7 +38,8 @@ const Edit = React.memo(
     const normalizedData = normalizeFileCriteria(
       normalizeListingForGrid(data, gridColumns),
     );
-    const isFileListing = getListingVariation(normalizedData) === 'file';
+    const variation = getListingVariation(normalizedData);
+    const isFileListing = variation === 'file';
 
     useEffect(() => {
       if (!isEqual(normalizedData, data)) {
@@ -88,7 +89,7 @@ const Edit = React.memo(
       <div
         className={cx(
           'block listing',
-          getListingVariation(normalizedData),
+          variation,
           gridColumns && 'listing--in-grid',
         )}
       >
@@ -116,6 +117,9 @@ const Edit = React.memo(
               handleChangeBlock(block, {
                 ...data,
                 [id]: value,
+                ...(id === 'perRow' && variation === 'card'
+                  ? { cardPerRowExplicit: value !== undefined }
+                  : {}),
               });
             }}
             onChangeBlock={handleChangeBlock}

@@ -1,5 +1,6 @@
 import messages from './messages';
 import { getAppearanceFields } from './getAppearanceFields';
+import { getListingVariation } from './getListingVariation';
 import { getGridColumnCount, getGridListingMaxPerRow } from './gridRules';
 
 const DEFAULT_HEADLINE_LEVELS = [
@@ -12,7 +13,7 @@ export const ListingBlockSchema = ({
   intl,
   gridColumns: gridColumnsProp,
 }) => {
-  const variation = data.variation || 'default';
+  const variation = getListingVariation(data);
   const appearanceFields = getAppearanceFields(variation, data);
   const gridColumns = getGridColumnCount(gridColumnsProp);
   const isInGrid = Boolean(gridColumns);
@@ -21,6 +22,7 @@ export const ListingBlockSchema = ({
     cardSize: data.cardSize,
     gridColumns,
   });
+  const isCard = variation === 'card';
   const forceMediaAbove = variation === 'default' && gridColumns > 2;
 
   return {
@@ -123,19 +125,20 @@ export const ListingBlockSchema = ({
         default: false,
       },
       perRow: {
-        title:
-          variation === 'card'
-            ? intl.formatMessage(messages.perRow)
-            : intl.formatMessage(messages.itemsPerRow),
+        title: intl.formatMessage(
+          isCard ? messages.perRow : messages.itemsPerRow,
+        ),
         type: 'number',
-        default: 3,
+        default: isCard ? 3 : (maxPerRow ?? 3),
         minimum: 1,
-        ...(maxPerRow ? { maximum: maxPerRow } : {}),
-        ...(isInGrid
-          ? {
-              description: intl.formatMessage(messages.perRowGridDescription),
-            }
-          : {}),
+        ...(!isCard && maxPerRow ? { maximum: maxPerRow } : {}),
+        description: isInGrid
+          ? isCard
+            ? intl.formatMessage(messages.cardPerRowGridDescription, {
+                maximum: maxPerRow,
+              })
+            : intl.formatMessage(messages.perRowGridDescription)
+          : undefined,
       },
       cardOverflow: {
         title: intl.formatMessage(messages.cardOverflow),

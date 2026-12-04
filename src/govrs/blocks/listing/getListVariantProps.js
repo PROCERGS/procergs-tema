@@ -1,6 +1,7 @@
 import { getListingVariation } from './getListingVariation';
+import { getGridListingMaxPerRow } from './gridRules';
 
-export const getListVariantProps = (data = {}) => {
+export const getListVariantProps = (data = {}, gridColumns) => {
   const variation = getListingVariation(data);
 
   switch (variation) {
@@ -13,12 +14,21 @@ export const getListVariantProps = (data = {}) => {
         numbered: Boolean(data.numbered),
         invert: Boolean(data.invert),
       };
-    case 'card':
+    case 'card': {
+      const maxPerRow = getGridListingMaxPerRow({
+        variation,
+        cardSize: data.cardSize,
+        gridColumns,
+      });
+      const perRow = data.perRow ?? 3;
       return {
         variant: 'card',
-        perRow: data.perRow ?? 3,
+        perRow: maxPerRow
+          ? Math.min(Math.max(1, Math.floor(Number(perRow) || 3)), maxPerRow)
+          : perRow,
         overflow: data.cardOverflow === 'scroll' ? 'scroll' : 'wrap',
       };
+    }
     case 'default':
     default: {
       const horizontal = Boolean(data.horizontal);

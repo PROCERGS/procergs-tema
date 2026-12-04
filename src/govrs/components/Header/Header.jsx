@@ -17,7 +17,9 @@ import {
 import resolveBranding from '../../../helpers/resolveBranding';
 import toHexColor from '../../helpers/toHexColor';
 import { createDefaultHeaderRegion } from '../../../config/globalRegionDefaults';
-import SecretariatHeader, { getSecretariatMenuItems } from './SecretariatHeader';
+import SecretariatHeader, {
+  getSecretariatMenuItems,
+} from './SecretariatHeader';
 
 const DEFAULT_LOGO_BACKGROUND = '#ffffff';
 const DEFAULT_MENU_BACKGROUND = '#172b36';
@@ -254,6 +256,9 @@ export const LegacyGovrsHeader = ({
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchActive, setSearchActive] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const isDefault2 = variation === 'default2';
+  const isSecretariatDesktop = variation === 'secretariat' && !isMobile;
+  const HeaderWrapper = isDefault2 || isSecretariatDesktop ? 'header' : 'div';
   const dispatch = useDispatch();
   const history = useHistory();
   const intl = useIntl();
@@ -572,7 +577,7 @@ export const LegacyGovrsHeader = ({
       document.body.style.removeProperty('--procergs-cms-chrome-left');
       document.body.style.removeProperty('--procergs-cms-chrome-right');
     };
-  }, []);
+  }, [HeaderWrapper]);
 
   const menuItems = appendAuthMenuItem(
     mapVoltoNavigationToMenuItems(navigationItems),
@@ -589,22 +594,22 @@ export const LegacyGovrsHeader = ({
       : menuItems;
 
   return (
-    <header
+    <HeaderWrapper
       ref={headerRef}
       className={cx('procergs-header-wrapper', {
         'allows-group-overlay': allowOverlay,
         'is-logo-hidden': !showLogo,
-        'is-title-hidden': variation === 'default2' || !showTitle,
-        'is-variation-default2': variation === 'default2',
+        'is-title-hidden': isDefault2 || !showTitle,
+        'is-variation-default2': isDefault2,
       })}
-      role="banner"
+      role={HeaderWrapper === 'header' ? 'banner' : undefined}
       style={
         overlayForeground
           ? { '--procergs-overlay-header-foreground': overlayForeground }
           : undefined
       }
     >
-      {variation === 'secretariat' && !isMobile ? (
+      {isSecretariatDesktop ? (
         <SecretariatHeader
           logo={logo}
           logoHref={logoHref}
@@ -629,7 +634,7 @@ export const LegacyGovrsHeader = ({
             </ul>
           </nav>
         </SecretariatHeader>
-      ) : variation === 'default2' ? (
+      ) : isDefault2 ? (
         <HeaderVariant2
           logo={logo}
           logoHref={logoHref}
@@ -668,7 +673,7 @@ export const LegacyGovrsHeader = ({
           showScrollTopButton
         />
       )}
-    </header>
+    </HeaderWrapper>
   );
 };
 

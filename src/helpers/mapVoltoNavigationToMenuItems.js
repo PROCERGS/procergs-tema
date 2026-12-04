@@ -25,6 +25,7 @@ export function mapVoltoNavigationToFooterSections(items = []) {
     .filter((section) => section.items?.length)
     .map((section) => ({
       title: section.title,
+      href: mapItem(section).href,
       items: section.items.map((item) => {
         const mapped = mapItem(item);
 

@@ -20,7 +20,7 @@ const messages = defineMessages({
   description: {
     id: 'GovRS footer description',
     defaultMessage:
-      'This is the site footer, exclusive to this region. Links and credits use the existing theme sources.',
+      'Changes to this footer apply to all pages of the site.',
   },
 });
 

@@ -20,6 +20,7 @@ const configureListingBlock = (config) => {
 
   config.blocks.blocksConfig.listing = {
     ...existing,
+    gridRules: { ...existing.gridRules, allowed: true },
     view: ListingBlockView,
     edit: ListingBlockEdit,
     schema: BlockSettingsSchema,
@@ -35,7 +36,7 @@ const configureListingBlock = (config) => {
       },
       {
         id: 'card',
-        title: 'Card',
+        title: 'Cartão',
         template: ListingVariationTemplate,
       },
       {
