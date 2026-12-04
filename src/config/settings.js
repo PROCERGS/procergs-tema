@@ -1,8 +1,10 @@
 import Consentimento from '../govrs/components/Consentimento/Consentimento';
 import LogoutAlert from '../govrs/components/Alerts/LogoutAlert';
 import { relativeBlockUrls } from './blockUrls';
+import favicon from '../../public/favicon.ico';
 
 const configureSettings = (config) => {
+  config.settings.procergsFavicon = favicon;
   config.settings.storeExtenders.push((stack) => [relativeBlockUrls, ...stack]);
   config.settings.navDepth = 2;
   config.settings.appExtras = [
