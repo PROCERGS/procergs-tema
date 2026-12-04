@@ -65,13 +65,13 @@ export const normalizeListingForGrid = (data = {}, gridColumns) => {
     setValue('cardOverflow', 'wrap');
   }
 
-  if ((variation === 'default' && data.horizontal) || variation === 'card') {
+  if (variation === 'default' && data.horizontal) {
     const maximum = getGridListingMaxPerRow({
       variation,
       cardSize: data.cardSize,
       gridColumns: columns,
     });
-    const configured = Math.max(1, Number(data.perRow) || 3);
+    const configured = Math.max(1, Math.floor(Number(data.perRow) || 3));
     setValue('perRow', Math.min(configured, maximum));
   }
 

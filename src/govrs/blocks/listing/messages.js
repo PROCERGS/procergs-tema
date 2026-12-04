@@ -100,7 +100,7 @@ const messages = defineMessages({
   },
   perRow: {
     id: 'Cards per row',
-    defaultMessage: 'Cards per row',
+    defaultMessage: 'Cartões por linha',
   },
   itemsPerRow: {
     id: 'Items per row',
@@ -133,19 +133,25 @@ const messages = defineMessages({
   },
   cardOverflow: {
     id: 'Card overflow',
-    defaultMessage: 'Card overflow',
+    defaultMessage: 'Quando os cartões não cabem',
   },
   cardOverflowWrap: {
     id: 'Wrap to next row',
-    defaultMessage: 'Wrap to next row',
+    defaultMessage: 'Quebrar linha',
   },
   cardOverflowGridDescription: {
     id: 'Card overflow in Grid description',
-    defaultMessage: 'Inside a Grid, cards always wrap to the next row.',
+    defaultMessage:
+      'No Grid, os cartões que excedem o limite passam para a próxima linha.',
   },
   cardOverflowScroll: {
     id: 'Horizontal scroll',
     defaultMessage: 'Horizontal scroll',
+  },
+  cardPerRowGridDescription: {
+    id: 'Preferred cards per row in Grid description',
+    defaultMessage:
+      'O Grid exibe até {maximum} por linha, conforme o espaço disponível. Sua preferência é mantida ao adicionar ou remover colunas.',
   },
   card: {
     id: 'Card',

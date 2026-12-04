@@ -184,12 +184,12 @@ msgstr ""
 msgid "Card"
 msgstr ""
 
-#. Default: "Card overflow"
+#. Default: "Quando os cartões não cabem"
 #: govrs/blocks/listing/messages
 msgid "Card overflow"
 msgstr ""
 
-#. Default: "Inside a Grid, cards always wrap to the next row."
+#. Default: "No Grid, os cartões que excedem o limite passam para a próxima linha."
 #: govrs/blocks/listing/messages
 msgid "Card overflow in Grid description"
 msgstr ""
@@ -204,7 +204,7 @@ msgstr ""
 msgid "Card style"
 msgstr ""
 
-#. Default: "Cards per row"
+#. Default: "Cartões por linha"
 #: govrs/blocks/listing/messages
 msgid "Cards per row"
 msgstr ""
@@ -735,6 +735,11 @@ msgstr ""
 msgid "Post"
 msgstr ""
 
+#. Default: "O Grid exibe até {maximum} por linha, conforme o espaço disponível. Sua preferência é mantida ao adicionar ou remover colunas."
+#: govrs/blocks/listing/messages
+msgid "Preferred cards per row in Grid description"
+msgstr ""
+
 #. Default: "Alignment"
 #: govrs/blocks/button/messages
 msgid "Procergs Button Alignment"
@@ -976,7 +981,7 @@ msgstr ""
 msgid "When enabled, each slide links to its corresponding page or news item"
 msgstr ""
 
-#. Default: "Wrap to next row"
+#. Default: "Quebrar linha"
 #: govrs/blocks/listing/messages
 msgid "Wrap to next row"
 msgstr ""
@@ -1054,6 +1059,11 @@ msgstr ""
 #. Default: "Independent bar exclusive to the global header region."
 #: govrs/blocks/globalStateBar/messages
 msgid "procergs.globalStateBar.editorDescription"
+msgstr ""
+
+#. Default: "Adicionar um bloco"
+#: govrs/blocks/grid/messages
+msgid "procergs.grid.addBlock"
 msgstr ""
 
 #. Default: "Divider thickness"

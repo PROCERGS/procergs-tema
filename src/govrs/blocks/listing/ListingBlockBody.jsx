@@ -80,17 +80,17 @@ const ListingBlockBody = withQuerystringResults((props) => {
     config.blocks?.blocksConfig?.listing?.variations,
   );
   const gridColumnCount = getGridColumnCount(gridColumns);
+  const listProps = getListVariantProps(data, gridColumnCount);
   const itemsPerRow =
     variationId === 'card' ||
-    (variationId === 'default' && Boolean(data.horizontal))
-      ? Number(data.perRow) || 3
+    (variationId === 'default' && listProps.horizontal)
+      ? Number(listProps.perRow) || 3
       : null;
   const ListingBodyTemplate = variationConfig?.template;
   const NoResults =
     variationConfig?.noResultsComponent ||
     config.blocks?.blocksConfig?.listing?.noResultsComponent;
   const history = useHistory();
-  const listProps = getListVariantProps(data);
   const items = normalizeListItems(listingItems, data, {
     isEditMode,
   });

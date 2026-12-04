@@ -1,6 +1,14 @@
 import { defineMessages } from 'react-intl';
 
 const messages = defineMessages({
+  addBlock: {
+    id: 'procergs.grid.addBlock',
+    defaultMessage: 'Adicionar um bloco',
+  },
+  removeColumn: {
+    id: 'Remove element {index}',
+    defaultMessage: 'Remover elemento {index}',
+  },
   grid: { id: 'Grid', defaultMessage: 'Grid' },
   content: { id: 'Content', defaultMessage: 'Content' },
   dividers: { id: 'procergs.grid.dividers', defaultMessage: 'Dividers' },
