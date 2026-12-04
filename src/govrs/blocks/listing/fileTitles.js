@@ -1,5 +1,7 @@
+import { relativeTitleOverrides, sitePath } from '../../helpers/sitePath';
+
 export const getFileTitleKey = (item = {}) =>
-  item.UID || item.uid || item['@id'] || item.id || '';
+  item.UID || item.uid || sitePath(item['@id'] || item.id) || '';
 
 export const getOriginalFileTitle = (item = {}) => {
   const fieldName = item['@type'] === 'Image' ? 'image' : 'file';
@@ -14,7 +16,7 @@ export const updateFileTitleOverride = (data = {}, item, value) => {
     return data;
   }
 
-  const overrides = data.fileTitleOverrides || {};
+  const overrides = relativeTitleOverrides(data.fileTitleOverrides || {});
   const title = value.trim();
   const originalTitle = getOriginalFileTitle(item).trim();
 

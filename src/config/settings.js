@@ -1,7 +1,9 @@
 import Consentimento from '../govrs/components/Consentimento/Consentimento';
 import LogoutAlert from '../govrs/components/Alerts/LogoutAlert';
+import { relativeBlockUrls } from './blockUrls';
 
 const configureSettings = (config) => {
+  config.settings.storeExtenders.push((stack) => [relativeBlockUrls, ...stack]);
   config.settings.navDepth = 2;
   config.settings.appExtras = [
     ...(config.settings.appExtras || []),
