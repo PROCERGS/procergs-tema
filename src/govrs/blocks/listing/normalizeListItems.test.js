@@ -1,6 +1,36 @@
 import { normalizeListItems } from './normalizeListItems';
 import { DEFAULT_API_PATH } from '../../../testing/mocks/ploneVoltoUrl';
 
+jest.mock('@plone/volto/components/theme/Icon/Icon', () => () => null, {
+  virtual: true,
+});
+jest.mock(
+  '@plone/volto/helpers/Content/Content',
+  () => ({
+    getContentIcon: () => undefined,
+  }),
+  { virtual: true },
+);
+
+jest.mock(
+  '@plone/volto/registry',
+  () => ({
+    settings: { apiPath: 'http://localhost:8080/Plone' },
+  }),
+  { virtual: true },
+);
+
+it('mantém títulos de arquivos antigos e novos quando o item só tem URL', () => {
+  const url = DEFAULT_API_PATH + '/manual';
+  for (const key of [url, '/manual']) {
+    const [item] = normalizeListItems(
+      [{ '@id': url, '@type': 'File', title: 'Manual original' }],
+      { variation: 'file', fileTitleOverrides: { [key]: 'Manual do portal' } },
+    );
+    expect(item.displayTitle).toBe('Manual do portal');
+  }
+});
+
 const baseItem = {
   UID: 'uid-1',
   '@id': `${DEFAULT_API_PATH}/news/an-item`,

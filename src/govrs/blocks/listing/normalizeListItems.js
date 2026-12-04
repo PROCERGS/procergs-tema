@@ -3,6 +3,7 @@ import { resolveImageUrlFromContent } from '../../helpers/resolveImageUrlFromCon
 import { getListingVariation } from './getListingVariation';
 import { resolveListItemMedia } from './resolveListItemMedia';
 import { getFileTitleKey, getOriginalFileTitle } from './fileTitles';
+import { relativeTitleOverrides } from '../../helpers/sitePath';
 
 const CARD_TEXT_MAX_LENGTH = 140;
 const UNGROUPED_LABEL = 'Outros';
@@ -79,6 +80,7 @@ export const normalizeListItems = (
 ) => {
   const variation = getListingVariation(data);
   const groupBy = data.groupBy || 'subject';
+  const titles = relativeTitleOverrides(data.fileTitleOverrides || {});
 
   return items.map((item) => {
     const id = getItemId(item);
@@ -92,7 +94,7 @@ export const normalizeListItems = (
       const downloadUrl = item['@id']
         ? item['@id'] + '/@@download/' + fieldName
         : attachment?.download;
-      const displayTitle = data.fileTitleOverrides?.[getFileTitleKey(item)];
+      const displayTitle = titles[getFileTitleKey(item)];
 
       return {
         id: getFileTitleKey(item) || id,

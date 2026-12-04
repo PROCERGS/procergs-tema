@@ -5,7 +5,7 @@ import { useDispatch, useSelector, shallowEqual } from 'react-redux';
 import { useHistory } from 'react-router-dom';
 import { useIntl } from 'react-intl';
 import { Header as GovrsHeader, MenuHamburger } from '@procergs/react-govrs-ds';
-import { GlobalBlocksRegion } from 'volto-global-regions';
+import GlobalBlocksRegion from '../GlobalBlocksRegion';
 import config from '@plone/volto/registry';
 import { getNavigation } from '@plone/volto/actions/navigation/navigation';
 import { getBaseUrl } from '@plone/volto/helpers/Url/Url';
@@ -17,6 +17,9 @@ import {
 import resolveBranding from '../../../helpers/resolveBranding';
 import toHexColor from '../../helpers/toHexColor';
 import { createDefaultHeaderRegion } from '../../../config/globalRegionDefaults';
+import SecretariatHeader, {
+  getSecretariatMenuItems,
+} from './SecretariatHeader';
 
 const DEFAULT_LOGO_BACKGROUND = '#ffffff';
 const DEFAULT_MENU_BACKGROUND = '#172b36';
@@ -241,6 +244,7 @@ export const LegacyGovrsHeader = ({
   showLogo = true,
   showTitle = true,
   variation = 'default',
+  subtitle,
   logoBackgroundColor,
   logoBackgroundOpacity,
   menuBackgroundColor,
@@ -249,10 +253,12 @@ export const LegacyGovrsHeader = ({
   overlayForeground,
 }) => {
   const headerRef = useRef(null);
-  const isDefault2 = variation === 'default2';
-  const HeaderWrapper = isDefault2 ? 'header' : 'div';
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchActive, setSearchActive] = useState(false);
+  const [isMobile, setIsMobile] = useState(false);
+  const isDefault2 = variation === 'default2';
+  const isSecretariatDesktop = variation === 'secretariat' && !isMobile;
+  const HeaderWrapper = isDefault2 || isSecretariatDesktop ? 'header' : 'div';
   const dispatch = useDispatch();
   const history = useHistory();
   const intl = useIntl();
@@ -276,6 +282,21 @@ export const LegacyGovrsHeader = ({
   const logo = logoSrc ? (
     <img src={logoSrc} alt="" className="procergs-header-logo" />
   ) : null;
+
+  useEffect(() => {
+    if (variation !== 'secretariat') return;
+
+    const mediaQuery = window.matchMedia('(max-width: 61.9375rem)');
+    const updateMobile = () => {
+      setIsMobile(mediaQuery.matches);
+      setMenuOpen(false);
+      setSearchActive(false);
+    };
+
+    updateMobile();
+    mediaQuery.addEventListener('change', updateMobile);
+    return () => mediaQuery.removeEventListener('change', updateMobile);
+  }, [variation]);
 
   useEffect(() => {
     const { settings } = config;
@@ -309,7 +330,7 @@ export const LegacyGovrsHeader = ({
       const headerWrapper =
         headerElement?.closest('.global-blocks-region-header') || headerElement;
       const govrsHeader = headerElement?.querySelector(
-        '.govrs-header-wrapper, .procergs-header-v2',
+        '.govrs-header-wrapper, .procergs-header-v2, .procergs-secretariat-header',
       );
       const stateBar = headerWrapper?.querySelector(
         '.procergs-state-bar-wrapper',
@@ -556,7 +577,7 @@ export const LegacyGovrsHeader = ({
       document.body.style.removeProperty('--procergs-cms-chrome-left');
       document.body.style.removeProperty('--procergs-cms-chrome-right');
     };
-  }, [isDefault2]);
+  }, [HeaderWrapper]);
 
   const menuItems = appendAuthMenuItem(
     mapVoltoNavigationToMenuItems(navigationItems),
@@ -567,6 +588,10 @@ export const LegacyGovrsHeader = ({
   const handleSearch = (term) => {
     history.push(`/busca?SearchableText=${encodeURIComponent(term)}`);
   };
+  const secretariatMenuItems =
+    variation === 'secretariat'
+      ? getSecretariatMenuItems(menuItems, homeHref)
+      : menuItems;
 
   return (
     <HeaderWrapper
@@ -577,14 +602,39 @@ export const LegacyGovrsHeader = ({
         'is-title-hidden': isDefault2 || !showTitle,
         'is-variation-default2': isDefault2,
       })}
-      role={isDefault2 ? 'banner' : undefined}
+      role={HeaderWrapper === 'header' ? 'banner' : undefined}
       style={
         overlayForeground
           ? { '--procergs-overlay-header-foreground': overlayForeground }
           : undefined
       }
     >
-      {isDefault2 ? (
+      {isSecretariatDesktop ? (
+        <SecretariatHeader
+          logo={logo}
+          logoHref={logoHref}
+          homeHref={homeHref}
+          siteTitle={siteTitle}
+          subtitle={subtitle}
+          showLogo={showLogo}
+          showTitle={showTitle}
+          onSearch={handleSearch}
+        >
+          <nav
+            className="procergs-header-v2__desktop-navigation"
+            aria-label="Navegação principal"
+          >
+            <ul className="procergs-header-v2__menu">
+              {secretariatMenuItems.map((item, index) => (
+                <HeaderVariant2MenuItem
+                  key={item.id || item.href || item.url || index}
+                  item={item}
+                />
+              ))}
+            </ul>
+          </nav>
+        </SecretariatHeader>
+      ) : isDefault2 ? (
         <HeaderVariant2
           logo={logo}
           logoHref={logoHref}
@@ -631,7 +681,8 @@ LegacyGovrsHeader.propTypes = {
   allowOverlay: PropTypes.bool,
   showLogo: PropTypes.bool,
   showTitle: PropTypes.bool,
-  variation: PropTypes.oneOf(['default', 'default2']),
+  variation: PropTypes.oneOf(['default', 'default2', 'secretariat']),
+  subtitle: PropTypes.string,
   logoBackgroundColor: PropTypes.oneOfType([
     PropTypes.string,
     PropTypes.object,
@@ -662,6 +713,7 @@ export const ProcergsGlobalHeaderBlock = (props) => {
       showLogo={data?.showLogo !== false}
       showTitle={data?.showTitle !== false}
       variation={data?.variation || 'default'}
+      subtitle={data?.subtitle}
       logoBackgroundColor={data?.logoBackgroundColor}
       logoBackgroundOpacity={data?.logoBackgroundOpacity}
       menuBackgroundColor={data?.menuBackgroundColor}
@@ -677,7 +729,8 @@ ProcergsGlobalHeaderBlock.propTypes = {
     allowOverlay: PropTypes.bool,
     showLogo: PropTypes.bool,
     showTitle: PropTypes.bool,
-    variation: PropTypes.oneOf(['default', 'default2']),
+    variation: PropTypes.oneOf(['default', 'default2', 'secretariat']),
+    subtitle: PropTypes.string,
     logoBackgroundColor: PropTypes.oneOfType([
       PropTypes.string,
       PropTypes.object,
