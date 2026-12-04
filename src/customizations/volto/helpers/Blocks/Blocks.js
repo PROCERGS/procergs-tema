@@ -5,9 +5,11 @@ import { getGridListingMaxPerRow } from '../../../../govrs/blocks/listing/gridRu
 // Resolved by Volto's customization webpack alias.
 /* eslint-disable import/no-unresolved */
 import {
-  deleteBlock as deleteVoltoBlock,
+  blockHasValue,
+  deleteBlock as originalDeleteBlock,
   findContainer,
   getBlocksFieldname,
+  getBlocksHierarchy as originalGetBlocksHierarchy,
   getBlocksLayoutFieldname,
 } from '@plone/volto-original/helpers/Blocks/Blocks';
 
@@ -39,7 +41,9 @@ const restoreLegacyCardRows = (container, previousMax, nextMax) => {
 };
 
 export function deleteBlock(formData, blockId, intl) {
-  const updated = deleteVoltoBlock(formData, blockId, intl);
+  const result = originalDeleteBlock(formData, blockId, intl);
+  // Volto returns addBlock's [id, formData] tuple when deleting the last block.
+  const updated = Array.isArray(result) ? result[1] : result;
   if (formData['@type'] !== 'gridBlock') return updated;
 
   const previousColumns = formData.blocks_layout?.items?.length;
@@ -57,6 +61,16 @@ export function deleteBlock(formData, blockId, intl) {
     gridColumns: nextColumns,
   });
   return restoreLegacyCardRows(updated, previousMax, nextMax);
+}
+
+export function getBlocksHierarchy(formData, blocksConfig) {
+  const items = originalGetBlocksHierarchy(formData);
+  return blocksConfig
+    ? items?.filter(
+        ({ data }) =>
+          !blocksConfig[data?.['@type']]?.isPlaceholder || blockHasValue(data),
+      )
+    : items;
 }
 
 const moveInArray = (items, from, to) => {
