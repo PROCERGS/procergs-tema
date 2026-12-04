@@ -1,4 +1,6 @@
 import cloneDeep from 'lodash/cloneDeep';
+import { getListingVariation } from '../../../../govrs/blocks/listing/getListingVariation';
+import { getGridListingMaxPerRow } from '../../../../govrs/blocks/listing/gridRules';
 
 // Resolved by Volto's customization webpack alias.
 /* eslint-disable import/no-unresolved */
@@ -13,6 +15,63 @@ import {
 
 export * from '@plone/volto-original/helpers/Blocks/Blocks';
 /* eslint-enable import/no-unresolved */
+
+const restoreLegacyCardRows = (container, previousMax, nextMax) => {
+  let blocks = container.blocks;
+  for (const id of container.blocks_layout?.items || []) {
+    const block = blocks?.[id];
+    let updated = block;
+    if (block?.['@type'] === 'procergsSection') {
+      updated = restoreLegacyCardRows(block, previousMax, nextMax);
+    } else if (
+      block?.['@type'] === 'listing' &&
+      getListingVariation(block) === 'card' &&
+      [1, previousMax].includes(Number(block.perRow)) &&
+      block.cardSize !== 'large' &&
+      !block.cardPerRowExplicit
+    ) {
+      updated = { ...block, perRow: nextMax };
+    }
+    if (updated !== block) {
+      if (blocks === container.blocks) blocks = { ...blocks };
+      blocks[id] = updated;
+    }
+  }
+  return blocks === container.blocks ? container : { ...container, blocks };
+};
+
+export function deleteBlock(formData, blockId, intl) {
+  const result = originalDeleteBlock(formData, blockId, intl);
+  // Volto returns addBlock's [id, formData] tuple when deleting the last block.
+  const updated = Array.isArray(result) ? result[1] : result;
+  if (formData['@type'] !== 'gridBlock') return updated;
+
+  const previousColumns = formData.blocks_layout?.items?.length;
+  const nextColumns = updated.blocks_layout?.items?.length;
+  if (previousColumns !== nextColumns + 1 || ![1, 2].includes(nextColumns)) {
+    return updated;
+  }
+
+  const previousMax = getGridListingMaxPerRow({
+    variation: 'card',
+    gridColumns: previousColumns,
+  });
+  const nextMax = getGridListingMaxPerRow({
+    variation: 'card',
+    gridColumns: nextColumns,
+  });
+  return restoreLegacyCardRows(updated, previousMax, nextMax);
+}
+
+export function getBlocksHierarchy(formData, blocksConfig) {
+  const items = originalGetBlocksHierarchy(formData);
+  return blocksConfig
+    ? items?.filter(
+        ({ data }) =>
+          !blocksConfig[data?.['@type']]?.isPlaceholder || blockHasValue(data),
+      )
+    : items;
+}
 
 const moveInArray = (items, from, to) => {
   const result = [...items];
@@ -34,22 +93,6 @@ const removeFromArray = (items, position) => [
 
 const resolveContainer = (formData, parentId) =>
   parentId ? findContainer(formData, { containerId: parentId }) : formData;
-
-export function deleteBlock(...args) {
-  const result = originalDeleteBlock(...args);
-  // Volto returns addBlock's [id, formData] tuple when deleting the last block.
-  return Array.isArray(result) ? result[1] : result;
-}
-
-export function getBlocksHierarchy(formData, blocksConfig) {
-  const items = originalGetBlocksHierarchy(formData);
-  return blocksConfig
-    ? items?.filter(
-        ({ data }) =>
-          !blocksConfig[data?.['@type']]?.isPlaceholder || blockHasValue(data),
-      )
-    : items;
-}
 
 /**
  * Move a block between arbitrary levels of nested Group/Grid containers.

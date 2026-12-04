@@ -420,14 +420,15 @@
 }
 
 @media (max-width: 45rem) {
-  .block.listing .govrs-listing-block--default .govrs-list__base--horizontal {
+  .block.listing .govrs-listing-block--default .govrs-list__base--horizontal,
+  .block.listing .govrs-listing-block--card .govrs-list-card {
     grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @container govrs-listing (max-width: 32rem) {
   .govrs-listing-block--default .govrs-list__base--horizontal,
-  .govrs-listing-block--card .govrs-list-card {
+  .block.listing .govrs-listing-block--card .govrs-list-card {
     grid-template-columns: minmax(0, 1fr);
   }
 

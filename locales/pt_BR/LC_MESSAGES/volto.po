@@ -186,15 +186,15 @@ msgstr "Rótulo acessível da página inicial"
 msgid "Card"
 msgstr "Cartão"
 
-#. Default: "Card overflow"
+#. Default: "Quando os cartões não cabem"
 #: govrs/blocks/listing/messages
 msgid "Card overflow"
 msgstr "Quando os cartões não cabem"
 
-#. Default: "Inside a Grid, cards always wrap to the next row."
+#. Default: "No Grid, os cartões que excedem o limite passam para a próxima linha."
 #: govrs/blocks/listing/messages
 msgid "Card overflow in Grid description"
-msgstr "Dentro de uma grade, os cartões sempre quebram para a linha seguinte."
+msgstr "No Grid, os cartões que excedem o limite passam para a próxima linha."
 
 #. Default: "Card size"
 #: govrs/blocks/listing/messages
@@ -206,7 +206,7 @@ msgstr "Tamanho do cartão"
 msgid "Card style"
 msgstr "Estilo do cartão"
 
-#. Default: "Cards per row"
+#. Default: "Cartões por linha"
 #: govrs/blocks/listing/messages
 msgid "Cards per row"
 msgstr "Cartões por linha"
@@ -378,7 +378,7 @@ msgstr "Rodapé GovRS"
 #. Default: "This is the site footer, exclusive to this region. Links and credits use the existing theme sources."
 #: govrs/blocks/globalFooter/messages
 msgid "GovRS footer description"
-msgstr "Este é o rodapé atual do site, exclusivo desta região. Links e créditos continuam vindo das fontes já usadas pelo tema."
+msgstr "As alterações neste rodapé se aplicam a todas as páginas do site."
 
 #. Default: "GovRS header"
 #: govrs/blocks/globalHeader/messages
@@ -737,6 +737,11 @@ msgstr "Posição na pasta"
 msgid "Post"
 msgstr "Publicação"
 
+#. Default: "O Grid exibe até {maximum} por linha, conforme o espaço disponível. Sua preferência é mantida ao adicionar ou remover colunas."
+#: govrs/blocks/listing/messages
+msgid "Preferred cards per row in Grid description"
+msgstr "O Grid exibe até {maximum} por linha, conforme o espaço disponível. Sua preferência é mantida ao adicionar ou remover colunas."
+
 #. Default: "Alignment"
 #: govrs/blocks/button/messages
 msgid "Procergs Button Alignment"
@@ -982,7 +987,7 @@ msgstr "Espaçamento entre blocos"
 msgid "When enabled, each slide links to its corresponding page or news item"
 msgstr "Quando habilitado, cada item do carrossel leva à página ou notícia correspondente"
 
-#. Default: "Wrap to next row"
+#. Default: "Quebrar linha"
 #: govrs/blocks/listing/messages
 msgid "Wrap to next row"
 msgstr "Quebrar linha"
@@ -1061,6 +1066,11 @@ msgstr "Configuração"
 #: govrs/blocks/globalStateBar/messages
 msgid "procergs.globalStateBar.editorDescription"
 msgstr "Barra independente exclusiva da região global do cabeçalho."
+
+#. Default: "Adicionar um bloco"
+#: govrs/blocks/grid/messages
+msgid "procergs.grid.addBlock"
+msgstr "Adicionar um bloco"
 
 #. Default: "Divider thickness"
 #: govrs/blocks/grid/messages
