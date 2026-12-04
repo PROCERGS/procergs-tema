@@ -105,7 +105,7 @@ export const LegacyGovrsFooter = ({
   } = footerSettings;
 
   return (
-    <footer
+    <div
       ref={footerRef}
       className={
         allowOverlay
@@ -129,7 +129,7 @@ export const LegacyGovrsFooter = ({
       >
         {children}
       </GovrsFooter>
-    </footer>
+    </div>
   );
 };
 

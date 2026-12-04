@@ -249,6 +249,8 @@ export const LegacyGovrsHeader = ({
   overlayForeground,
 }) => {
   const headerRef = useRef(null);
+  const isDefault2 = variation === 'default2';
+  const HeaderWrapper = isDefault2 ? 'header' : 'div';
   const [menuOpen, setMenuOpen] = useState(false);
   const [searchActive, setSearchActive] = useState(false);
   const dispatch = useDispatch();
@@ -554,7 +556,7 @@ export const LegacyGovrsHeader = ({
       document.body.style.removeProperty('--procergs-cms-chrome-left');
       document.body.style.removeProperty('--procergs-cms-chrome-right');
     };
-  }, []);
+  }, [isDefault2]);
 
   const menuItems = appendAuthMenuItem(
     mapVoltoNavigationToMenuItems(navigationItems),
@@ -567,22 +569,22 @@ export const LegacyGovrsHeader = ({
   };
 
   return (
-    <header
+    <HeaderWrapper
       ref={headerRef}
       className={cx('procergs-header-wrapper', {
         'allows-group-overlay': allowOverlay,
         'is-logo-hidden': !showLogo,
-        'is-title-hidden': variation === 'default2' || !showTitle,
-        'is-variation-default2': variation === 'default2',
+        'is-title-hidden': isDefault2 || !showTitle,
+        'is-variation-default2': isDefault2,
       })}
-      role="banner"
+      role={isDefault2 ? 'banner' : undefined}
       style={
         overlayForeground
           ? { '--procergs-overlay-header-foreground': overlayForeground }
           : undefined
       }
     >
-      {variation === 'default2' ? (
+      {isDefault2 ? (
         <HeaderVariant2
           logo={logo}
           logoHref={logoHref}
@@ -621,7 +623,7 @@ export const LegacyGovrsHeader = ({
           showScrollTopButton
         />
       )}
-    </header>
+    </HeaderWrapper>
   );
 };
 
