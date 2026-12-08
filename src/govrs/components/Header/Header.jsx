@@ -2,13 +2,13 @@ import React, { useEffect, useRef, useState } from 'react';
 import PropTypes from 'prop-types';
 import cx from 'classnames';
 import { useDispatch, useSelector, shallowEqual } from 'react-redux';
-import { useHistory } from 'react-router-dom';
+import { useHistory, useLocation } from 'react-router-dom';
 import { useIntl } from 'react-intl';
 import { Header as GovrsHeader, MenuHamburger } from '@procergs/react-govrs-ds';
 import GlobalBlocksRegion from '../GlobalBlocksRegion';
 import config from '@plone/volto/registry';
 import { getNavigation } from '@plone/volto/actions/navigation/navigation';
-import { getBaseUrl } from '@plone/volto/helpers/Url/Url';
+import { getBaseUrl, getView } from '@plone/volto/helpers/Url/Url';
 import { hasApiExpander } from '@plone/volto/helpers/Utils/Utils';
 import {
   mapVoltoNavigationToMenuItems,
@@ -17,6 +17,8 @@ import {
 import resolveBranding from '../../../helpers/resolveBranding';
 import toHexColor from '../../helpers/toHexColor';
 import { createDefaultHeaderRegion } from '../../../config/globalRegionDefaults';
+import { getQuickLinks } from '../../blocks/globalHeader/quickLinks';
+import QuickLinksHeader from './QuickLinksHeader';
 import SecretariatHeader, {
   getSecretariatMenuItems,
 } from './SecretariatHeader';
@@ -241,9 +243,11 @@ HeaderVariant2.propTypes = {
 
 export const LegacyGovrsHeader = ({
   allowOverlay = true,
+  isEditMode = false,
   showLogo = true,
   showTitle = true,
   variation = 'default',
+  quickLinks = [],
   subtitle,
   logoBackgroundColor,
   logoBackgroundOpacity,
@@ -257,10 +261,12 @@ export const LegacyGovrsHeader = ({
   const [searchActive, setSearchActive] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const isDefault2 = variation === 'default2';
+  const usesQuickLinksLayout = variation === 'quickLinks' && !isMobile;
   const isSecretariatDesktop = variation === 'secretariat' && !isMobile;
   const HeaderWrapper = isDefault2 || isSecretariatDesktop ? 'header' : 'div';
   const dispatch = useDispatch();
   const history = useHistory();
+  const location = useLocation();
   const intl = useIntl();
   const token = useSelector((state) => state.userSession.token, shallowEqual);
   const navigationItems = useSelector(
@@ -279,14 +285,22 @@ export const LegacyGovrsHeader = ({
     navroot,
     site,
   });
+  const view = getView(location.pathname);
+  const disableBrandingLinks = isEditMode || view === 'edit' || view === 'add';
+  const titleLinkHref = disableBrandingLinks ? null : homeHref;
+  const logoLinkHref = disableBrandingLinks ? null : logoHref;
   const logo = logoSrc ? (
     <img src={logoSrc} alt="" className="procergs-header-logo" />
   ) : null;
 
   useEffect(() => {
-    if (variation !== 'secretariat') return;
+    if (variation !== 'secretariat' && variation !== 'quickLinks') return;
 
-    const mediaQuery = window.matchMedia('(max-width: 61.9375rem)');
+    const mediaQuery = window.matchMedia(
+      variation === 'quickLinks'
+        ? '(width < 48rem)'
+        : '(max-width: 61.9375rem)',
+    );
     const updateMobile = () => {
       setIsMobile(mediaQuery.matches);
       setMenuOpen(false);
@@ -577,7 +591,7 @@ export const LegacyGovrsHeader = ({
       document.body.style.removeProperty('--procergs-cms-chrome-left');
       document.body.style.removeProperty('--procergs-cms-chrome-right');
     };
-  }, [HeaderWrapper]);
+  }, [HeaderWrapper, usesQuickLinksLayout]);
 
   const menuItems = appendAuthMenuItem(
     mapVoltoNavigationToMenuItems(navigationItems),
@@ -588,6 +602,14 @@ export const LegacyGovrsHeader = ({
   const handleSearch = (term) => {
     history.push(`/busca?SearchableText=${encodeURIComponent(term)}`);
   };
+  const searchPlaceholder = intl.formatMessage({
+    id: 'Search Site',
+    defaultMessage: 'Search Site',
+  });
+  const searchInputAriaLabel = intl.formatMessage({
+    id: 'Search',
+    defaultMessage: 'Search',
+  });
   const secretariatMenuItems =
     variation === 'secretariat'
       ? getSecretariatMenuItems(menuItems, homeHref)
@@ -612,8 +634,8 @@ export const LegacyGovrsHeader = ({
       {isSecretariatDesktop ? (
         <SecretariatHeader
           logo={logo}
-          logoHref={logoHref}
-          homeHref={homeHref}
+          logoHref={logoLinkHref}
+          homeHref={titleLinkHref}
           siteTitle={siteTitle}
           subtitle={subtitle}
           showLogo={showLogo}
@@ -637,7 +659,7 @@ export const LegacyGovrsHeader = ({
       ) : isDefault2 ? (
         <HeaderVariant2
           logo={logo}
-          logoHref={logoHref}
+          logoHref={logoLinkHref}
           siteTitle={siteTitle}
           showLogo={showLogo}
           menuItems={menuItems}
@@ -648,27 +670,44 @@ export const LegacyGovrsHeader = ({
           menuBackgroundColor={menuBackgroundColor}
           menuBackgroundOpacity={menuBackgroundOpacity}
         />
+      ) : usesQuickLinksLayout ? (
+        <QuickLinksHeader
+          logo={logo}
+          logoHref={logoLinkHref}
+          homeHref={titleLinkHref}
+          siteTitle={siteTitle}
+          showLogo={showLogo}
+          showTitle={showTitle}
+          menuItems={menuItems}
+          menuOpen={menuOpen}
+          onMenuOpenChange={setMenuOpen}
+          links={quickLinks}
+          searchActive={searchActive}
+          onSearchActiveChange={setSearchActive}
+          onSearch={handleSearch}
+          searchPlaceholder={searchPlaceholder}
+          searchInputAriaLabel={searchInputAriaLabel}
+        />
       ) : (
         <GovrsHeader
+          className={
+            variation === 'quickLinks'
+              ? 'procergs-quick-links-mobile-header'
+              : undefined
+          }
           logo={showLogo ? logo || undefined : false}
-          logoHref={showLogo ? logoHref : undefined}
+          logoHref={logoLinkHref}
           logoAriaLabel={showLogo ? siteTitle : undefined}
           siteTitle={showTitle ? siteTitle : false}
-          homeHref={homeHref}
+          homeHref={titleLinkHref}
           menuItems={menuItems}
           menuOpen={menuOpen}
           onMenuOpenChange={setMenuOpen}
           onSearch={handleSearch}
           searchActive={searchActive}
           onSearchActiveChange={setSearchActive}
-          searchPlaceholder={intl.formatMessage({
-            id: 'Search Site',
-            defaultMessage: 'Search Site',
-          })}
-          searchInputAriaLabel={intl.formatMessage({
-            id: 'Search',
-            defaultMessage: 'Search',
-          })}
+          searchPlaceholder={searchPlaceholder}
+          searchInputAriaLabel={searchInputAriaLabel}
           scrollTargetId="main"
           showScrollTopButton
         />
@@ -679,9 +718,16 @@ export const LegacyGovrsHeader = ({
 
 LegacyGovrsHeader.propTypes = {
   allowOverlay: PropTypes.bool,
+  isEditMode: PropTypes.bool,
   showLogo: PropTypes.bool,
   showTitle: PropTypes.bool,
-  variation: PropTypes.oneOf(['default', 'default2', 'secretariat']),
+  variation: PropTypes.oneOf([
+    'default',
+    'default2',
+    'secretariat',
+    'quickLinks',
+  ]),
+  quickLinks: PropTypes.arrayOf(PropTypes.object),
   subtitle: PropTypes.string,
   logoBackgroundColor: PropTypes.oneOfType([
     PropTypes.string,
@@ -704,15 +750,19 @@ LegacyGovrsHeader.propTypes = {
 };
 
 export const ProcergsGlobalHeaderBlock = (props) => {
-  const { data, pathname, path, metadata } = props;
+  const { data, pathname, path, metadata, isEditMode } = props;
   const regionProps = metadata?.globalRegionProps || {};
 
   return (
     <LegacyGovrsHeader
       allowOverlay={data?.allowOverlay !== false}
+      isEditMode={isEditMode}
       showLogo={data?.showLogo !== false}
       showTitle={data?.showTitle !== false}
       variation={data?.variation || 'default'}
+      quickLinks={
+        data?.variation === 'quickLinks' ? getQuickLinks(data) : undefined
+      }
       subtitle={data?.subtitle}
       logoBackgroundColor={data?.logoBackgroundColor}
       logoBackgroundOpacity={data?.logoBackgroundOpacity}
@@ -725,11 +775,17 @@ export const ProcergsGlobalHeaderBlock = (props) => {
 };
 
 ProcergsGlobalHeaderBlock.propTypes = {
+  isEditMode: PropTypes.bool,
   data: PropTypes.shape({
     allowOverlay: PropTypes.bool,
     showLogo: PropTypes.bool,
     showTitle: PropTypes.bool,
-    variation: PropTypes.oneOf(['default', 'default2', 'secretariat']),
+    variation: PropTypes.oneOf([
+      'default',
+      'default2',
+      'secretariat',
+      'quickLinks',
+    ]),
     subtitle: PropTypes.string,
     logoBackgroundColor: PropTypes.oneOfType([
       PropTypes.string,

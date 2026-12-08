@@ -888,6 +888,10 @@ body.cms-ui .block.procergsSection {
     );
   }
 
+  .procergs-header-wrapper.allows-group-overlay > .procergs-quick-links-header {
+    --procergs-header-accent: var(--procergs-overlay-header-foreground, #ffffff);
+  }
+
   .procergs-header-wrapper.allows-group-overlay > .procergs-secretariat-header {
     background: transparent;
     color: var(--procergs-overlay-header-foreground, #ffffff);
@@ -932,6 +936,19 @@ body.cms-ui .block.procergsSection {
       #ffffff
     );
     --govrs-search-icon: var(--procergs-overlay-header-foreground, #ffffff);
+  }
+
+  @media (48rem <= width < 62rem) {
+    .procergs-header-wrapper.allows-group-overlay
+      .procergs-quick-links-header__search[data-search-active='true']
+      .govrs-search {
+      --govrs-search-surface: var(--govrs-color-surface-base, #ffffff);
+      --govrs-search-surface-hover: var(--govrs-color-surface-alt, #f3f3f3);
+      --govrs-search-border: var(--govrs-color-brand-primary, #1a7235);
+      --govrs-search-foreground: var(--govrs-color-text-secondary, #333333);
+      --govrs-search-placeholder: var(--govrs-color-text-subtle, #666666);
+      --govrs-search-icon: var(--govrs-color-brand-primary, #1a7235);
+    }
   }
 
   .procergs-accessibility-wrapper.allows-group-overlay > .acess-bar {

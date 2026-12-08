@@ -66,7 +66,9 @@ const activateMenuShortcut = () => {
 const activateSearchShortcut = () => {
   if (!isPublicPage()) return;
 
-  const field = document.querySelector('.govrs-search__field');
+  const field = document.querySelector(
+    '.govrs-search__field:not([aria-hidden="true"])',
+  );
   if (field instanceof HTMLInputElement) {
     field.focus();
     field.select();
@@ -74,11 +76,11 @@ const activateSearchShortcut = () => {
   }
 
   const toggle = document.querySelector(
-    '.govrs-header__search-toggle, [aria-label="Abrir busca"]',
+    '.govrs-header__search-toggle, [aria-label="Abrir busca"], .govrs-search__button--search[aria-expanded="false"]',
   );
   if (toggle instanceof HTMLElement) {
     toggle.click();
-    focusAfterRender('.govrs-search__field');
+    focusAfterRender('.govrs-search__field:not([aria-hidden="true"])');
   }
 };
 

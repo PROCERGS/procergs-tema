@@ -5,6 +5,7 @@ import messages from './messages';
 import SidebarPortal from '@plone/volto/components/manage/Sidebar/SidebarPortal';
 import { BlockDataForm } from '@plone/volto/components/manage/Form';
 import HeaderBlockSchema from './schema';
+import { getQuickLinkEntries, MAX_QUICK_LINKS } from './quickLinks';
 import { ProcergsGlobalHeaderBlock } from '../../components/Header/Header';
 
 const HeaderBlockEdit = (props) => {
@@ -19,28 +20,40 @@ const HeaderBlockEdit = (props) => {
   } = props;
   const intl = useIntl();
   const schema = HeaderBlockSchema({ ...props, intl });
+  const formData =
+    data?.variation === 'quickLinks'
+      ? { ...data, quickLinks: getQuickLinkEntries(data) }
+      : data;
 
   return (
     <>
-      <ProcergsGlobalHeaderBlock {...props} />
+      <ProcergsGlobalHeaderBlock {...props} isEditMode />
       <SidebarPortal selected={selected}>
-        <BlockDataForm
-          schema={schema}
-          title={intl.formatMessage(messages.header)}
-          description={intl.formatMessage(messages.description)}
-          onChangeField={(id, value) => {
-            onChangeBlock(block, {
-              ...data,
-              [id]: value,
-            });
-          }}
-          onChangeBlock={onChangeBlock}
-          formData={data}
-          block={block}
-          navRoot={navRoot}
-          contentType={contentType}
-          errors={blocksErrors}
-        />
+        <div
+          className="procergs-global-header-form"
+          data-quick-links-full={
+            formData?.quickLinks?.length === MAX_QUICK_LINKS
+          }
+        >
+          <BlockDataForm
+            schema={schema}
+            title={intl.formatMessage(messages.header)}
+            description={intl.formatMessage(messages.description)}
+            onChangeField={(id, value) => {
+              onChangeBlock(block, {
+                ...data,
+                [id]:
+                  id === 'quickLinks' ? value.slice(0, MAX_QUICK_LINKS) : value,
+              });
+            }}
+            onChangeBlock={onChangeBlock}
+            formData={formData}
+            block={block}
+            navRoot={navRoot}
+            contentType={contentType}
+            errors={blocksErrors}
+          />
+        </div>
       </SidebarPortal>
     </>
   );

@@ -1,8 +1,33 @@
 import messages from './messages';
+import { MAX_QUICK_LINKS } from './quickLinks';
+
+const quickLinksField = {
+  title: 'Links fixos',
+  description: `Adicione até ${MAX_QUICK_LINKS} links.`,
+  widget: 'object_list',
+  schema: {
+    title: 'Link',
+    addMessage: 'Adicionar link',
+    fieldsets: [
+      { id: 'default', title: 'Link', fields: ['title', 'destination'] },
+    ],
+    properties: {
+      title: { title: 'Texto do link', type: 'string' },
+      destination: {
+        title: 'Destino',
+        widget: 'object_browser',
+        mode: 'link',
+        allowExternals: true,
+      },
+    },
+    required: ['title', 'destination'],
+  },
+};
 
 const HeaderBlockSchema = ({ intl, data }) => {
   const isDefault2 = data?.variation === 'default2';
   const isSecretariat = data?.variation === 'secretariat';
+  const isQuickLinks = data?.variation === 'quickLinks';
 
   return {
     title: intl.formatMessage(messages.header),
@@ -17,6 +42,7 @@ const HeaderBlockSchema = ({ intl, data }) => {
               'variation',
               'showLogo',
               'showTitle',
+              ...(isQuickLinks ? ['quickLinks'] : []),
               ...(isSecretariat ? ['subtitle', 'allowOverlay'] : []),
             ],
       },
@@ -49,11 +75,13 @@ const HeaderBlockSchema = ({ intl, data }) => {
         title: intl.formatMessage(messages.variation),
         choices: [
           ['default', 'Padrão'],
+          ['quickLinks', 'Padrão com links fixos'],
           ['default2', 'Padrão 2'],
           ['secretariat', 'Secretaria'],
         ],
         default: 'default',
       },
+      ...(isQuickLinks ? { quickLinks: quickLinksField } : {}),
       subtitle: {
         title: 'Órgão ou secretaria vinculada',
         description: 'Texto opcional exibido acima do nome do site.',

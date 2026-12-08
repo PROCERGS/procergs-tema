@@ -6,17 +6,11 @@ import { useDispatch, useSelector, shallowEqual } from 'react-redux';
 import config from '@plone/volto/registry';
 import { getNavigation } from '@plone/volto/actions/navigation/navigation';
 import { hasApiExpander } from '@plone/volto/helpers/Utils/Utils';
-import { flattenToAppURL } from '@plone/volto/helpers/Url/Url';
 import { mapVoltoNavigationToFooterSections } from '../../../helpers/mapVoltoNavigationToMenuItems';
 import resolveBranding from '../../../helpers/resolveBranding';
+import resolveLinkDestination from '../../../helpers/resolveLinkDestination';
 import procergsLogo from '../../../assets/procergs-logo.svg';
 import { createDefaultFooterRegion } from '../../../config/globalRegionDefaults';
-
-const resolveDestination = (destination) => {
-  const url = destination?.[0]?.['@id']?.trim();
-  if (!url || !/^(?:\/(?!\/|\\)|https?:\/\/)/i.test(url)) return undefined;
-  return flattenToAppURL(url) || '/';
-};
 
 const mapFooterColumns = (columns = []) =>
   columns
@@ -25,11 +19,11 @@ const mapFooterColumns = (columns = []) =>
         .filter((section) => section.title?.trim())
         .map((section) => ({
           title: section.title.trim(),
-          href: resolveDestination(section.destination),
+          href: resolveLinkDestination(section.destination),
           items: (section.items || [])
             .map((item) => ({
               title: item.title?.trim(),
-              href: resolveDestination(item.destination),
+              href: resolveLinkDestination(item.destination),
             }))
             .filter((item) => item.title && item.href),
         })),
