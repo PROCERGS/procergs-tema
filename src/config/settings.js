@@ -1,5 +1,6 @@
 import Consentimento from '../govrs/components/Consentimento/Consentimento';
 import LogoutAlert from '../govrs/components/Alerts/LogoutAlert';
+import GoogleAnalytics from '../govrs/components/GoogleAnalytics';
 import { relativeBlockUrls } from './blockUrls';
 import favicon from '../../public/favicon.ico';
 
@@ -10,6 +11,7 @@ const configureSettings = (config) => {
   config.settings.appExtras = [
     ...(config.settings.appExtras || []),
     { match: '', component: LogoutAlert },
+    { match: '', component: GoogleAnalytics },
   ];
 
   const apiExpanders = (config.settings.apiExpanders || []).map((expander) => ({
