@@ -9,7 +9,6 @@ import { hasApiExpander } from '@plone/volto/helpers/Utils/Utils';
 import { mapVoltoNavigationToFooterSections } from '../../../helpers/mapVoltoNavigationToMenuItems';
 import resolveBranding from '../../../helpers/resolveBranding';
 import resolveLinkDestination from '../../../helpers/resolveLinkDestination';
-import procergsLogo from '../../../assets/procergs-logo.svg';
 import { createDefaultFooterRegion } from '../../../config/globalRegionDefaults';
 
 const mapFooterColumns = (columns = []) =>
@@ -94,7 +93,7 @@ export const LegacyGovrsFooter = ({
     license = '',
     navigationLabel = 'Rodapé principal',
     asidePosition = 'after',
-    images = [procergsLogo],
+    images = ['/procergs-logo.svg'],
     children,
   } = footerSettings;
 

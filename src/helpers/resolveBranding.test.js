@@ -92,4 +92,23 @@ describe('resolveBranding', () => {
 
     expect(resolveBranding({ content, site }).logoSrc).toBe('/site-logo.png');
   });
+
+  it('can preserve the original logo URL for metadata normalization', () => {
+    const logo = `${DEFAULT_API_PATH}/site-logo.png`;
+    const site = { 'plone.site_logo': logo };
+    const content = {
+      '@components': {
+        inherit: {
+          'procergs.sitebase.header': {
+            data: { logo: `${DEFAULT_API_PATH}/inherited-logo.png` },
+          },
+        },
+      },
+    };
+
+    expect(resolveBranding({ site, flattenLogo: false }).logoSrc).toBe(logo);
+    expect(resolveBranding({ content, site, flattenLogo: false }).logoSrc).toBe(
+      `${DEFAULT_API_PATH}/inherited-logo.png`,
+    );
+  });
 });
