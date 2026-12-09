@@ -18,6 +18,7 @@ import resolveBranding from '../../../helpers/resolveBranding';
 import toHexColor from '../../helpers/toHexColor';
 import { createDefaultHeaderRegion } from '../../../config/globalRegionDefaults';
 import { getQuickLinks } from '../../blocks/globalHeader/quickLinks';
+import ProcergsLogo from './ProcergsLogo';
 import QuickLinksHeader from './QuickLinksHeader';
 import SecretariatHeader, {
   getSecretariatMenuItems,
@@ -291,7 +292,9 @@ export const LegacyGovrsHeader = ({
   const logoLinkHref = disableBrandingLinks ? null : logoHref;
   const logo = logoSrc ? (
     <img src={logoSrc} alt="" className="procergs-header-logo" />
-  ) : null;
+  ) : (
+    <ProcergsLogo />
+  );
 
   useEffect(() => {
     if (variation !== 'secretariat' && variation !== 'quickLinks') return;

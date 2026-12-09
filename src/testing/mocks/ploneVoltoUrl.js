@@ -19,6 +19,10 @@ export function flattenToAppURL(url) {
   return url ? url.replace(DEFAULT_API_PATH, '') : url;
 }
 
+export function toPublicURL(url) {
+  return `http://localhost:3000${flattenToAppURL(url)}`;
+}
+
 export function isInternalURL(url) {
   if (!url) {
     return false;

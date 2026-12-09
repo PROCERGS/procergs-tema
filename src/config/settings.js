@@ -6,6 +6,7 @@ import favicon from '../../public/favicon.ico';
 
 const configureSettings = (config) => {
   config.settings.procergsFavicon = favicon;
+  config.settings.contentMetadataTagsFallbackImage = '/brasao-rs.png';
   config.settings.storeExtenders.push((stack) => [relativeBlockUrls, ...stack]);
   config.settings.navDepth = 2;
   config.settings.appExtras = [

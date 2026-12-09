@@ -1,12 +1,11 @@
 import React from 'react';
-import procergsLogo from '../../../assets/procergs-logo.svg';
 
 const ProcergsLogo = () => (
   <img
-    src={procergsLogo}
+    src="/brasao-rs.png"
     alt=""
     className="procergs-header-logo"
-    width="209"
+    width="89"
     height="89"
   />
 );
