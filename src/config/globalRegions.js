@@ -16,6 +16,10 @@ import AccessibilityBarBlockSchema from '../govrs/blocks/globalAccessibility/sch
 import { ProcergsGlobalFooterBlock } from '../govrs/components/Footer/Footer';
 import FooterBlockEdit from '../govrs/blocks/globalFooter/Edit';
 import FooterBlockSchema from '../govrs/blocks/globalFooter/schema';
+import {
+  TermsOfUseEdit,
+  TermsOfUseView,
+} from '../govrs/blocks/globalTermsOfUse/TermsOfUse';
 import { ProcergsGlobalBreadcrumbsBlock } from '../govrs/components/Breadcrumbs/Breadcrumbs';
 import BreadcrumbsBlockEdit from '../govrs/blocks/globalBreadcrumbs/Edit';
 import BreadcrumbsBlockSchema from '../govrs/blocks/globalBreadcrumbs/schema';
@@ -27,6 +31,7 @@ import {
   FOOTER_BLOCK_TYPE,
   HEADER_BLOCK_TYPE,
   STATE_BAR_BLOCK_TYPE,
+  TERMS_OF_USE_BLOCK_TYPE,
 } from './globalRegionDefaults';
 
 export {
@@ -157,9 +162,22 @@ const configureGlobalRegionBlocks = (config) => {
       },
       footer: {
         title: 'Rodapé global',
-        blocksConfig: regionBlocksConfig,
-        allowedBlocks: [FOOTER_BLOCK_TYPE],
-        maxLength: 1,
+        blocksConfig: {
+          ...regionBlocksConfig,
+          [TERMS_OF_USE_BLOCK_TYPE]: {
+            id: TERMS_OF_USE_BLOCK_TYPE,
+            title: 'Termos de uso',
+            icon: layoutSVG,
+            group: 'common',
+            view: TermsOfUseView,
+            edit: TermsOfUseEdit,
+            sidebarTab: 0,
+            unique: true,
+            blockHasValue: () => true,
+          },
+        },
+        allowedBlocks: [FOOTER_BLOCK_TYPE, TERMS_OF_USE_BLOCK_TYPE],
+        maxLength: 2,
         createDefault: createDefaultFooterRegion,
       },
     },

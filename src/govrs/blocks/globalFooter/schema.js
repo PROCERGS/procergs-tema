@@ -91,6 +91,15 @@ const FooterBlockSchema = ({ intl, data, profiles = [] }) => ({
       fields: data?.customLinks ? ['customLinks', 'columns'] : ['customLinks'],
     },
     {
+      id: 'logos',
+      title: 'Imagens do rodapé',
+      fields: [
+        'logoMode',
+        ...(data?.logoMode === 'custom' ? ['logo', 'logoAlt'] : []),
+        'images',
+      ],
+    },
+    {
       id: 'social',
       title: 'Redes sociais',
       fields: ['socialNetworks'],
@@ -113,6 +122,25 @@ const FooterBlockSchema = ({ intl, data, profiles = [] }) => ({
       noValueOption: true,
       disabled: !profiles.length,
       choices: profiles.map(({ id, title }) => [id, title]),
+    },
+    logoMode: {
+      title: 'Imagem superior esquerda',
+      choices: [
+        ['default', 'Logo do Estado (padrão)'],
+        ['none', 'Sem imagem'],
+        ['custom', 'Imagem personalizada'],
+      ],
+      default: 'default',
+      noValueOption: false,
+    },
+    logo: { title: 'Imagem personalizada', widget: 'image' },
+    logoAlt: { title: 'Texto alternativo' },
+    images: {
+      ...list('Imagens inferiores à direita', 'Adicionar imagem', {
+        image: { title: 'Imagem', widget: 'image' },
+        title: { title: 'Texto alternativo' },
+      }),
+      description: 'Arraste as imagens para alterar a ordem.',
     },
     customLinks: {
       title: 'Personalizar links',

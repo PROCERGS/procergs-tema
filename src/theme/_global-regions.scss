@@ -1,3 +1,18 @@
+.global-blocks-region-footer .govrs-footer-terms__text {
+  &:has(.detached-slate-editor) {
+    min-inline-size: min(100%, 20rem);
+  }
+
+  p:last-child {
+    margin-block-end: 0;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: underline;
+  }
+}
+
 body.global-region-editing {
   .content-area {
     position: relative;

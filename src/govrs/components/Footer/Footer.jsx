@@ -17,6 +17,7 @@ import {
   selectProfiles,
   selectedProfiles,
 } from '../../blocks/globalFooter/social';
+import { footerImages } from '../../blocks/globalFooter/images';
 
 const mapFooterColumns = (columns = []) =>
   columns
@@ -105,10 +106,8 @@ export const LegacyGovrsFooter = ({
     ? mapVoltoNavigationToFooterSections(navigationItems)
     : columns.flatMap((column) => column.sections);
   const {
-    license = '',
     navigationLabel = 'Rodapé principal',
     asidePosition = 'after',
-    images = ['/procergs-logo.svg'],
     children,
   } = footerSettings;
 
@@ -129,11 +128,11 @@ export const LegacyGovrsFooter = ({
       <GovrsFooter
         items={items}
         columns={columns}
-        images={images}
+        {...footerImages(blockData)}
         navigationLabel={navigationLabel}
         asidePosition={asidePosition}
         socialLinks={socialLinks}
-        license={license}
+        showTermsOfUse={false}
       >
         {children}
       </GovrsFooter>

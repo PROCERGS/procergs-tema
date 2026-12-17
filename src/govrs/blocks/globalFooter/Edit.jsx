@@ -69,6 +69,10 @@ const FooterBlockEdit = (props) => {
             socialNetworks: selectedProfiles(profiles, data.socialNetworks).map(
               ({ id }) => id,
             ),
+            logoMode: data.logoMode || 'default',
+            images: (data.images ?? []).filter(
+              (item) => !item.src || item.image,
+            ),
           }}
           block={block}
           navRoot={navRoot}
