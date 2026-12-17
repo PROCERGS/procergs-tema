@@ -1,5 +1,7 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { useSelector } from 'react-redux';
+import { selectProfiles, selectedProfiles } from './social';
 import { useIntl } from 'react-intl';
 import messages from './messages';
 import SidebarPortal from '@plone/volto/components/manage/Sidebar/SidebarPortal';
@@ -44,7 +46,8 @@ const FooterBlockEdit = (props) => {
     contentType,
   } = props;
   const intl = useIntl();
-  const schema = FooterBlockSchema({ ...props, intl });
+  const profiles = useSelector(selectProfiles);
+  const schema = FooterBlockSchema({ ...props, intl, profiles });
 
   return (
     <>
@@ -61,7 +64,12 @@ const FooterBlockEdit = (props) => {
             });
           }}
           onChangeBlock={onChangeBlock}
-          formData={data}
+          formData={{
+            ...data,
+            socialNetworks: selectedProfiles(profiles, data.socialNetworks).map(
+              ({ id }) => id,
+            ),
+          }}
           block={block}
           navRoot={navRoot}
           contentType={contentType}

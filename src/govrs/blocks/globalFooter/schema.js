@@ -81,7 +81,7 @@ const columnsEditor = (columns = []) => ({
   },
 });
 
-const FooterBlockSchema = ({ intl, data }) => ({
+const FooterBlockSchema = ({ intl, data, profiles = [] }) => ({
   title: intl.formatMessage(messages.footer),
   description: intl.formatMessage(messages.description),
   fieldsets: [
@@ -91,12 +91,29 @@ const FooterBlockSchema = ({ intl, data }) => ({
       fields: data?.customLinks ? ['customLinks', 'columns'] : ['customLinks'],
     },
     {
+      id: 'social',
+      title: 'Redes sociais',
+      fields: ['socialNetworks'],
+    },
+    {
       id: 'behavior',
       title: intl.formatMessage(messages.behavior),
       fields: ['allowOverlay'],
     },
   ],
   properties: {
+    socialNetworks: {
+      title: 'Redes exibidas no rodapé',
+      description: profiles.length
+        ? 'Selecione as redes na ordem de exibição.'
+        : 'Cadastre as URLs em Configurações do site → Mídias sociais.',
+      widget: 'select',
+      type: 'array',
+      isMulti: true,
+      noValueOption: true,
+      disabled: !profiles.length,
+      choices: profiles.map(({ id, title }) => [id, title]),
+    },
     customLinks: {
       title: 'Personalizar links',
       description: 'Desative para usar os links da navegação do site.',
