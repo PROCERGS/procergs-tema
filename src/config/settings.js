@@ -42,7 +42,7 @@ const configureSettings = (config) => {
     navigationLabel: 'Rodapé principal',
     asidePosition: 'after',
     socialLinks: {},
-    license: '',
+    license: '/termos',
     children: null,
   };
 

@@ -85,6 +85,19 @@ it('emits the configured fallback image in SSR metadata', () => {
   );
 });
 
+it('skips a branding image with an unsupported extension in SSR metadata', () => {
+  mockState.site.data['plone.site_logo'] = '/site-logo.svg';
+
+  const html = renderToStaticMarkup(
+    <ContentMetadataTags content={{ '@id': '/article', title: 'Article' }} />,
+  );
+
+  expect(html).toContain(
+    'property="og:image" content="https://site.example/brasao-rs.png"',
+  );
+  expect(html).not.toContain('site-logo.svg');
+});
+
 it('preserves an external branding URL with a different port in SSR metadata', () => {
   mockState.site.data['plone.site_logo'] = 'https://site.example:8443/logo.png';
   jest
