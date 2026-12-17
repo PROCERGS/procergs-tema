@@ -21,10 +21,19 @@ const getSchema = (hasImage) => ({
     {
       id: 'default',
       title,
-      fields: ['image', hasImage ? 'imageAlt' : 'showDefaultImage'],
+      fields: [
+        'image',
+        hasImage ? 'imageAlt' : 'showDefaultImage',
+        'backgroundLightness',
+      ],
     },
   ],
   properties: {
+    backgroundLightness: {
+      title: 'Claridade do fundo',
+      widget: 'procergs_background_lightness',
+      default: 0,
+    },
     image: { title: 'Imagem', widget: 'image' },
     imageAlt: { title: 'Texto alternativo da imagem' },
     showDefaultImage: {
@@ -59,15 +68,40 @@ const getImage = (data) => {
 const getValue = (data) =>
   getTermsValue(data, config.settings.procergsFooter?.license);
 
+const TermsBar = ({ data, children }) => {
+  const lightness = Number(data.backgroundLightness);
+  const bar = (
+    <FooterTermsOfUse image={getImage(data)}>{children}</FooterTermsOfUse>
+  );
+  if (!Number.isFinite(lightness) || lightness === 0) return bar;
+
+  return (
+    <div
+      className="procergs-terms-background"
+      style={{
+        '--procergs-terms-tone': lightness < 0 ? 'black' : 'white',
+        '--procergs-terms-strength': `${Math.min(50, Math.abs(lightness))}%`,
+      }}
+    >
+      {bar}
+    </div>
+  );
+};
+
+TermsBar.propTypes = {
+  data: PropTypes.object.isRequired,
+  children: PropTypes.node,
+};
+
 export const TermsOfUseView = ({ data = {}, metadata }) => {
   const value = getValue(data);
 
   return (
-    <FooterTermsOfUse image={getImage(data)}>
+    <TermsBar data={data}>
       {serializeNodesToText(value).trim()
         ? serializeNodes(value, undefined, { metadata })
         : null}
-    </FooterTermsOfUse>
+    </TermsBar>
   );
 };
 
@@ -89,12 +123,12 @@ export const TermsOfUseEdit = (props) => {
 
   return (
     <>
-      <FooterTermsOfUse image={getImage(data)}>
+      <TermsBar data={data}>
         <DetachedTextBlockEditor
           {...props}
           data={{ ...data, value: getValue(data) }}
         />
-      </FooterTermsOfUse>
+      </TermsBar>
       <SidebarPortal selected={selected}>
         <BlockDataForm
           title={title}

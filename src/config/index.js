@@ -17,7 +17,9 @@ import configureColorPalette from './colorPalette';
 import configureContactForm from './contactForm';
 import configureSearch from './search';
 import ColorInputWidget from '../govrs/widgets/ColorInputWidget';
-import ColorContrastWidget from '../govrs/widgets/ColorContrastWidget';
+import ColorContrastWidget, {
+  BackgroundLightnessWidget,
+} from '../govrs/widgets/ColorContrastWidget';
 import SocialProfilesStart from '../govrs/widgets/SocialProfilesStart';
 import ButtonIconWidget from '../govrs/widgets/ButtonIconWidget';
 
@@ -30,6 +32,7 @@ const applyConfig = (config) => {
     ...(config.widgets.widget || {}),
     color_input: ColorInputWidget,
     color_contrast: ColorContrastWidget,
+    procergs_background_lightness: BackgroundLightnessWidget,
     button_icon: ButtonIconWidget,
   };
 
