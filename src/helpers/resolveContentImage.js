@@ -1,3 +1,23 @@
+const SUPPORTED_METADATA_IMAGE_EXTENSIONS = new Set([
+  'avif',
+  'gif',
+  'jpeg',
+  'jpg',
+  'png',
+  'webp',
+]);
+
+const hasSupportedImageExtension = (url) => {
+  const path = url.split(/[?#]/, 1)[0].replace(/\/+$/, '');
+  const filename = path.slice(path.lastIndexOf('/') + 1);
+  const extension = filename.match(/\.([^.]+)$/)?.[1];
+
+  return (
+    !extension ||
+    SUPPORTED_METADATA_IMAGE_EXTENSIONS.has(extension.toLowerCase())
+  );
+};
+
 const resolveImage = (value) => {
   if (Array.isArray(value)) {
     for (const item of value) {
@@ -61,7 +81,7 @@ export default function resolveContentImage({
 
   for (const candidate of candidates) {
     const image = resolveImage(candidate);
-    if (image) return image;
+    if (image && hasSupportedImageExtension(image.url)) return image;
   }
 
   return null;

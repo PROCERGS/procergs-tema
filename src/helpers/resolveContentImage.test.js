@@ -31,6 +31,24 @@ describe('resolveContentImage', () => {
     });
   });
 
+  it('skips image candidates with unsupported extensions', () => {
+    expect(
+      resolveContentImage({
+        content: {
+          opengraph_image: { download: '/opengraph.svg' },
+          image: { download: '/image.pdf' },
+          preview_image: image('preview'),
+        },
+        brandingImage: '/site-logo.svg',
+        fallbackImage: '/fallback.png',
+      }),
+    ).toEqual({
+      url: '/preview-large.jpg',
+      height: 500,
+      width: 400,
+    });
+  });
+
   it('prefers image over preview_image', () => {
     expect(
       resolveContentImage({
@@ -46,23 +64,32 @@ describe('resolveContentImage', () => {
     expect(
       resolveContentImage({
         content: { preview_image: image('preview') },
-        brandingImage: '/site-logo.svg',
-        fallbackImage: '/procergs-logo.svg',
+        brandingImage: '/site-logo.png',
+        fallbackImage: '/procergs-logo.png',
       }).url,
     ).toBe('/preview-large.jpg');
 
     expect(
       resolveContentImage({
-        brandingImage: '/site-logo.svg',
-        fallbackImage: '/procergs-logo.svg',
+        brandingImage: '/site-logo.png',
+        fallbackImage: '/procergs-logo.png',
       }).url,
-    ).toBe('/site-logo.svg');
+    ).toBe('/site-logo.png');
 
     expect(
       resolveContentImage({
-        fallbackImage: '/procergs-logo.svg',
+        fallbackImage: '/procergs-logo.png',
       }).url,
-    ).toBe('/procergs-logo.svg');
+    ).toBe('/procergs-logo.png');
+  });
+
+  it('skips an unsupported branding extension before using the fallback', () => {
+    expect(
+      resolveContentImage({
+        brandingImage: '/site-logo.svg',
+        fallbackImage: '/procergs-logo.png',
+      }).url,
+    ).toBe('/procergs-logo.png');
   });
 
   it('resolves image content references and skips unusable array entries', () => {

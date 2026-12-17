@@ -46,7 +46,8 @@ const configureSettings = (config) => {
   config.settings.procergsFooter = {
     navigationLabel: 'Rodapé principal',
     asidePosition: 'after',
-    license: '',
+    socialLinks: {},
+    license: '/termos',
     children: null,
   };
 
