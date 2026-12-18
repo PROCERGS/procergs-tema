@@ -247,6 +247,7 @@ export const LegacyGovrsHeader = ({
   isEditMode = false,
   showLogo = true,
   showTitle = true,
+  showAuthButton = true,
   variation = 'default',
   quickLinks = [],
   subtitle,
@@ -685,6 +686,7 @@ export const LegacyGovrsHeader = ({
           menuOpen={menuOpen}
           onMenuOpenChange={setMenuOpen}
           links={quickLinks}
+          showAuthButton={showAuthButton}
           searchActive={searchActive}
           onSearchActiveChange={setSearchActive}
           onSearch={handleSearch}
@@ -731,6 +733,7 @@ LegacyGovrsHeader.propTypes = {
     'quickLinks',
   ]),
   quickLinks: PropTypes.arrayOf(PropTypes.object),
+  showAuthButton: PropTypes.bool,
   subtitle: PropTypes.string,
   logoBackgroundColor: PropTypes.oneOfType([
     PropTypes.string,
@@ -762,6 +765,7 @@ export const ProcergsGlobalHeaderBlock = (props) => {
       isEditMode={isEditMode}
       showLogo={data?.showLogo !== false}
       showTitle={data?.showTitle !== false}
+      showAuthButton={data?.showAuthButton !== false}
       variation={data?.variation || 'default'}
       quickLinks={
         data?.variation === 'quickLinks' ? getQuickLinks(data) : undefined
@@ -783,6 +787,7 @@ ProcergsGlobalHeaderBlock.propTypes = {
     allowOverlay: PropTypes.bool,
     showLogo: PropTypes.bool,
     showTitle: PropTypes.bool,
+    showAuthButton: PropTypes.bool,
     variation: PropTypes.oneOf([
       'default',
       'default2',

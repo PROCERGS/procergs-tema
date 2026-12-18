@@ -42,7 +42,7 @@ const HeaderBlockSchema = ({ intl, data }) => {
               'variation',
               'showLogo',
               'showTitle',
-              ...(isQuickLinks ? ['quickLinks'] : []),
+              ...(isQuickLinks ? ['showAuthButton', 'quickLinks'] : []),
               ...(isSecretariat ? ['subtitle', 'allowOverlay'] : []),
             ],
       },
@@ -81,7 +81,18 @@ const HeaderBlockSchema = ({ intl, data }) => {
         ],
         default: 'default',
       },
-      ...(isQuickLinks ? { quickLinks: quickLinksField } : {}),
+      ...(isQuickLinks
+        ? {
+            showAuthButton: {
+              title: 'Exibir botão Entrar/Sair',
+              description:
+                'Controla o botão ao lado da busca. O acesso pelo menu permanece disponível.',
+              type: 'boolean',
+              default: true,
+            },
+            quickLinks: quickLinksField,
+          }
+        : {}),
       subtitle: {
         title: 'Órgão ou secretaria vinculada',
         description: 'Texto opcional exibido acima do nome do site.',

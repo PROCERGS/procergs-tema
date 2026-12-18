@@ -12,6 +12,7 @@ const QuickLinksHeader = ({
   siteTitle,
   showLogo,
   showTitle,
+  showAuthButton = true,
   menuItems,
   menuOpen,
   onMenuOpenChange,
@@ -114,9 +115,14 @@ const QuickLinksHeader = ({
               />
             </div>
           </div>
-          <a className="procergs-quick-links-header__auth" href={authLink.href}>
-            {authLink.title}
-          </a>
+          {showAuthButton && authLink && (
+            <a
+              className="procergs-quick-links-header__auth"
+              href={authLink.href}
+            >
+              {authLink.title}
+            </a>
+          )}
         </div>
         <button
           type="button"
@@ -138,6 +144,7 @@ QuickLinksHeader.propTypes = {
   siteTitle: PropTypes.string.isRequired,
   showLogo: PropTypes.bool,
   showTitle: PropTypes.bool,
+  showAuthButton: PropTypes.bool,
   menuItems: PropTypes.arrayOf(PropTypes.object).isRequired,
   menuOpen: PropTypes.bool.isRequired,
   onMenuOpenChange: PropTypes.func.isRequired,
