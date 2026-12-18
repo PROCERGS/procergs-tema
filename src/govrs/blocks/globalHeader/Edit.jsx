@@ -24,7 +24,7 @@ const HeaderBlockEdit = (props) => {
     data?.variation === 'quickLinks'
       ? {
           ...data,
-          showAuthButton: data.showAuthButton === true,
+          showButton: data.showButton === true,
           quickLinks: getQuickLinkEntries(data),
         }
       : data;

@@ -1,4 +1,5 @@
 import messages from './messages';
+import ButtonBlockSchema from '../button/schema';
 import { MAX_QUICK_LINKS } from './quickLinks';
 
 const quickLinksField = {
@@ -24,10 +25,37 @@ const quickLinksField = {
   },
 };
 
+const buttonFields = {
+  title: 'buttonTitle',
+  href: 'buttonHref',
+  openLinkInNewTab: 'buttonOpenLinkInNewTab',
+  colorPair: 'buttonColorPair',
+  hoverColorPair: 'buttonHoverColorPair',
+  icon: 'buttonIcon',
+  iconPosition: 'buttonIconPosition',
+};
+
+export const getHeaderButton = (data) =>
+  data?.variation === 'quickLinks' && data.showButton === true
+    ? Object.fromEntries(
+        Object.entries(buttonFields).map(([key, field]) => [key, data[field]]),
+      )
+    : undefined;
+
 const HeaderBlockSchema = ({ intl, data }) => {
   const isDefault2 = data?.variation === 'default2';
   const isSecretariat = data?.variation === 'secretariat';
   const isQuickLinks = data?.variation === 'quickLinks';
+  const button = getHeaderButton(data);
+  const buttonSchema = button && ButtonBlockSchema({ intl, data: button });
+  const buttonProperties = buttonSchema
+    ? Object.fromEntries(
+        Object.entries(buttonFields).map(([key, field]) => [
+          field,
+          buttonSchema.properties[key],
+        ]),
+      )
+    : {};
 
   return {
     title: intl.formatMessage(messages.header),
@@ -42,10 +70,19 @@ const HeaderBlockSchema = ({ intl, data }) => {
               'variation',
               'showLogo',
               'showTitle',
-              ...(isQuickLinks ? ['showAuthButton', 'quickLinks'] : []),
+              ...(isQuickLinks ? ['quickLinks'] : []),
               ...(isSecretariat ? ['subtitle', 'allowOverlay'] : []),
             ],
       },
+      ...(isQuickLinks
+        ? [
+            {
+              id: 'button',
+              title: 'Botão',
+              fields: ['showButton', ...Object.keys(buttonProperties)],
+            },
+          ]
+        : []),
       ...(isDefault2
         ? [
             {
@@ -83,13 +120,12 @@ const HeaderBlockSchema = ({ intl, data }) => {
       },
       ...(isQuickLinks
         ? {
-            showAuthButton: {
-              title: 'Exibir botão Entrar/Sair',
-              description:
-                'Controla o botão ao lado da busca. O acesso pelo menu permanece disponível.',
+            showButton: {
+              title: 'Exibir botão ao lado da busca',
               type: 'boolean',
               default: false,
             },
+            ...buttonProperties,
             quickLinks: quickLinksField,
           }
         : {}),
@@ -147,7 +183,7 @@ const HeaderBlockSchema = ({ intl, data }) => {
         default: true,
       },
     },
-    required: [],
+    required: buttonSchema?.required.map((key) => buttonFields[key]) ?? [],
   };
 };
 

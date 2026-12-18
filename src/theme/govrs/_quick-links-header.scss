@@ -141,26 +141,18 @@
     }
   }
 
-  &__auth {
-    display: inline-flex;
-    min-height: var(--procergs-header-search-size);
-    align-items: center;
-    justify-content: center;
-    padding-inline: clamp(0.75rem, 2vw, 1.5rem);
-    border-radius: var(--govrs-radius-pill, 999px);
-    background-color: var(--govrs-color-brand-primary, #1a7235);
-    color: var(--govrs-color-text-inverse, #fff);
-    text-decoration: none;
-    white-space: nowrap;
+  &__button {
+    width: fit-content;
+    max-width: min(16rem, 24vw);
 
-    &:hover {
-      background-color: var(--govrs-color-brand-primary-hover, #135428);
-      color: var(--govrs-color-text-inverse, #fff);
+    .procergs-button-block__text {
+      overflow-wrap: anywhere;
+      white-space: normal;
     }
   }
 
   &__links a:focus-visible,
-  &__auth:focus-visible {
+  &__button a:focus-visible {
     outline: 2px solid var(--govrs-color-focus, #ffcd07);
     outline-offset: 2px;
   }
