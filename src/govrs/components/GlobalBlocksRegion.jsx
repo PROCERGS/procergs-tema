@@ -47,7 +47,6 @@ export default function GlobalBlocksRegion({ name, viewProps, ...props }) {
     return {
       ...context,
       regions: resolvedRegions,
-      // Record the separation even when the editor removes the terms block.
       saveRegion: (name, region, options) =>
         globalRegions.saveRegion(
           name,

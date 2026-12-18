@@ -1,7 +1,6 @@
 :root:not(.high-contrast):not([data-govrs-contrast='high'])
   .procergs-terms-background
   .govrs-footer-terms {
-  // A tonalidade fica abaixo do conteúdo, inclusive sobre o fundo de um Grupo.
   box-shadow: inset 0 0 0 100vmax
     color-mix(in srgb, var(--procergs-terms-tone) var(--procergs-terms-strength), transparent);
 }

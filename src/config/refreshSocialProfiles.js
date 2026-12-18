@@ -11,9 +11,7 @@ export const refreshSocialProfiles =
       action.request?.path?.endsWith('/@controlpanels/socialmedia')
     ) {
       return result.then((response) => {
-        dispatch(getSite()).catch(() => {
-          // The site reducer keeps the request error. The panel save succeeded.
-        });
+        dispatch(getSite()).catch(() => {});
         return response;
       });
     }
