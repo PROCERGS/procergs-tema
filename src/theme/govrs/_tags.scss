@@ -1,8 +1,11 @@
 .govrs-content-tags {
+  margin-block-start: var(--govrs-space-4, 1rem);
+}
+
+.govrs-content-tags__items {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--govrs-space-2, 0.5rem);
-  margin-block-start: var(--govrs-space-4, 1rem);
+  gap: var(--govrs-space-scale-2, 0.5rem);
 }
 
 .govrs-content-tags__link {
