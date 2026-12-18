@@ -12,7 +12,7 @@ const QuickLinksHeader = ({
   siteTitle,
   showLogo,
   showTitle,
-  showAuthButton = true,
+  showAuthButton = false,
   menuItems,
   menuOpen,
   onMenuOpenChange,

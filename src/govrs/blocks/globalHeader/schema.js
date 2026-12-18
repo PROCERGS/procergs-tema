@@ -88,7 +88,7 @@ const HeaderBlockSchema = ({ intl, data }) => {
               description:
                 'Controla o botão ao lado da busca. O acesso pelo menu permanece disponível.',
               type: 'boolean',
-              default: true,
+              default: false,
             },
             quickLinks: quickLinksField,
           }

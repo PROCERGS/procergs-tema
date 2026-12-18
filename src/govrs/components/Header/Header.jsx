@@ -247,7 +247,7 @@ export const LegacyGovrsHeader = ({
   isEditMode = false,
   showLogo = true,
   showTitle = true,
-  showAuthButton = true,
+  showAuthButton = false,
   variation = 'default',
   quickLinks = [],
   subtitle,
@@ -765,7 +765,7 @@ export const ProcergsGlobalHeaderBlock = (props) => {
       isEditMode={isEditMode}
       showLogo={data?.showLogo !== false}
       showTitle={data?.showTitle !== false}
-      showAuthButton={data?.showAuthButton !== false}
+      showAuthButton={data?.showAuthButton === true}
       variation={data?.variation || 'default'}
       quickLinks={
         data?.variation === 'quickLinks' ? getQuickLinks(data) : undefined
