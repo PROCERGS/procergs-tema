@@ -22,7 +22,11 @@ const HeaderBlockEdit = (props) => {
   const schema = HeaderBlockSchema({ ...props, intl });
   const formData =
     data?.variation === 'quickLinks'
-      ? { ...data, quickLinks: getQuickLinkEntries(data) }
+      ? {
+          ...data,
+          showButton: data.showButton === true,
+          quickLinks: getQuickLinkEntries(data),
+        }
       : data;
 
   return (

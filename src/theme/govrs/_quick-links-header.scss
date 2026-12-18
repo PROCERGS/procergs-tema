@@ -47,7 +47,8 @@
 
   &__row {
     display: grid;
-    grid-template-columns: fit-content(35%) minmax(0, 1fr) auto;
+    grid-template-columns: fit-content(35%) minmax(0, 1fr);
+    grid-auto-flow: column;
     align-items: center;
     column-gap: clamp(0.5rem, 1.5vw, 1.5rem);
     padding-block: 0.75rem;
@@ -140,33 +141,25 @@
     }
   }
 
-  &__auth {
-    display: inline-flex;
-    min-height: var(--procergs-header-search-size);
-    align-items: center;
-    justify-content: center;
-    padding-inline: clamp(0.75rem, 2vw, 1.5rem);
-    border-radius: var(--govrs-radius-pill, 999px);
-    background-color: var(--govrs-color-brand-primary, #1a7235);
-    color: var(--govrs-color-text-inverse, #fff);
-    text-decoration: none;
-    white-space: nowrap;
+  &__button {
+    width: fit-content;
+    max-width: min(16rem, 24vw);
 
-    &:hover {
-      background-color: var(--govrs-color-brand-primary-hover, #135428);
-      color: var(--govrs-color-text-inverse, #fff);
+    .procergs-button-block__text {
+      overflow-wrap: anywhere;
+      white-space: normal;
     }
   }
 
   &__links a:focus-visible,
-  &__auth:focus-visible {
+  &__button a:focus-visible {
     outline: 2px solid var(--govrs-color-focus, #ffcd07);
     outline-offset: 2px;
   }
 
   @media (width < 62rem) {
     &__row {
-      grid-template-columns: minmax(0, 1fr) auto auto;
+      grid-template-columns: minmax(0, 1fr) auto;
     }
 
     &__links {

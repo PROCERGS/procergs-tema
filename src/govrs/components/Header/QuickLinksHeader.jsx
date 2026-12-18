@@ -4,6 +4,8 @@ import { MenuHamburger, Search } from '@procergs/react-govrs-ds';
 import defaultLogo from '@procergs/react-govrs-ds/components/Header/brasao-RS.svg';
 import Icon from '@plone/volto/components/theme/Icon/Icon';
 import upSVG from '@plone/volto/icons/up-key.svg';
+import ButtonBlockBody from '../../blocks/button/ButtonBlockBody';
+import { normalizeButton } from '../../blocks/button/normalizeButton';
 
 const QuickLinksHeader = ({
   logo,
@@ -12,6 +14,8 @@ const QuickLinksHeader = ({
   siteTitle,
   showLogo,
   showTitle,
+  button,
+  isEditMode,
   menuItems,
   menuOpen,
   onMenuOpenChange,
@@ -24,7 +28,7 @@ const QuickLinksHeader = ({
 }) => {
   const id = useId();
   const searchRef = useRef(null);
-  const authLink = menuItems[menuItems.length - 1];
+  const action = button && normalizeButton(button);
 
   const handleSearchActiveChange = (active) => {
     onSearchActiveChange(active);
@@ -114,9 +118,11 @@ const QuickLinksHeader = ({
               />
             </div>
           </div>
-          <a className="procergs-quick-links-header__auth" href={authLink.href}>
-            {authLink.title}
-          </a>
+          {action && (isEditMode || (action.href && button.title?.trim())) && (
+            <div className="procergs-quick-links-header__button govrs-button-block">
+              <ButtonBlockBody data={button} isEditMode={isEditMode} />
+            </div>
+          )}
         </div>
         <button
           type="button"
@@ -138,6 +144,8 @@ QuickLinksHeader.propTypes = {
   siteTitle: PropTypes.string.isRequired,
   showLogo: PropTypes.bool,
   showTitle: PropTypes.bool,
+  button: PropTypes.object,
+  isEditMode: PropTypes.bool,
   menuItems: PropTypes.arrayOf(PropTypes.object).isRequired,
   menuOpen: PropTypes.bool.isRequired,
   onMenuOpenChange: PropTypes.func.isRequired,
