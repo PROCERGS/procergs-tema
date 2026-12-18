@@ -13,15 +13,17 @@ const Tags = ({ content }) => {
 
   return (
     <Container className="tags govrs-content-tags">
-      {tags.map((tag) => (
-        <Link
-          className="govrs-content-tags__link"
-          to={`/busca?Subject=${encodeURIComponent(tag)}`}
-          key={tag}
-        >
-          <Tag variant="text" label={tag} showIcon={false} />
-        </Link>
-      ))}
+      <div className="govrs-content-tags__items">
+        {tags.map((tag) => (
+          <Link
+            className="govrs-content-tags__link"
+            to={`/busca?Subject=${encodeURIComponent(tag)}`}
+            key={tag}
+          >
+            <Tag variant="text" label={tag} showIcon={false} />
+          </Link>
+        ))}
+      </div>
     </Container>
   );
 };
