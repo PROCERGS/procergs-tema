@@ -32,6 +32,9 @@ jest.mock('../../../../../govrs/components/GoogleAnalytics', () => () => null);
 jest.mock('../../../../../config/blockUrls', () => ({
   relativeBlockUrls: jest.fn(),
 }));
+jest.mock('../../../../../config/refreshSocialProfiles', () => ({
+  refreshSocialProfiles: jest.fn(),
+}));
 jest.mock('../../../../../../public/favicon.ico', () => 'favicon');
 jest.mock(
   '@plone/volto/helpers/Helmet/Helmet',

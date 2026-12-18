@@ -1,3 +1,4 @@
+import { refreshSocialProfiles } from './refreshSocialProfiles';
 import Consentimento from '../govrs/components/Consentimento/Consentimento';
 import LogoutAlert from '../govrs/components/Alerts/LogoutAlert';
 import GoogleAnalytics from '../govrs/components/GoogleAnalytics';
@@ -7,7 +8,11 @@ import favicon from '../../public/favicon.ico';
 const configureSettings = (config) => {
   config.settings.procergsFavicon = favicon;
   config.settings.contentMetadataTagsFallbackImage = '/brasao-rs.png';
-  config.settings.storeExtenders.push((stack) => [relativeBlockUrls, ...stack]);
+  config.settings.storeExtenders.push((stack) => [
+    relativeBlockUrls,
+    refreshSocialProfiles,
+    ...stack,
+  ]);
   config.settings.navDepth = 2;
   config.settings.appExtras = [
     ...(config.settings.appExtras || []),

@@ -11,6 +11,14 @@ import resolveBranding from '../../../helpers/resolveBranding';
 import resolveLinkDestination from '../../../helpers/resolveLinkDestination';
 import { createDefaultFooterRegion } from '../../../config/globalRegionDefaults';
 
+import Icon from '@plone/volto/components/theme/Icon/Icon';
+import socialIcons from '../../blocks/globalFooter/socialIcons';
+import {
+  selectProfiles,
+  selectedProfiles,
+} from '../../blocks/globalFooter/social';
+import { footerImages } from '../../blocks/globalFooter/images';
+
 const mapFooterColumns = (columns = []) =>
   columns
     .map((column) => ({
@@ -33,6 +41,7 @@ export const LegacyGovrsFooter = ({
   allowOverlay = true,
   overlayForeground,
   columns,
+  blockData,
 }) => {
   const footerRef = useRef(null);
   const dispatch = useDispatch();
@@ -85,15 +94,20 @@ export const LegacyGovrsFooter = ({
     };
   }, []);
 
+  const profiles = useSelector(selectProfiles);
+  const socialLinks = selectedProfiles(profiles, blockData?.socialNetworks)
+    .filter(({ id }) => socialIcons[id])
+    .map((profile) => ({
+      ...profile,
+      icon: <Icon name={socialIcons[profile.id]} size="28px" ariaHidden />,
+    }));
+
   const items = usesNavigation
     ? mapVoltoNavigationToFooterSections(navigationItems)
     : columns.flatMap((column) => column.sections);
   const {
-    socialLinks = {},
-    license = '',
     navigationLabel = 'Rodapé principal',
     asidePosition = 'after',
-    images = ['/procergs-logo.svg'],
     children,
   } = footerSettings;
 
@@ -114,11 +128,11 @@ export const LegacyGovrsFooter = ({
       <GovrsFooter
         items={items}
         columns={columns}
-        images={images}
+        {...footerImages(blockData)}
         navigationLabel={navigationLabel}
         asidePosition={asidePosition}
         socialLinks={socialLinks}
-        license={license}
+        showTermsOfUse={false}
       >
         {children}
       </GovrsFooter>
@@ -130,6 +144,7 @@ LegacyGovrsFooter.propTypes = {
   allowOverlay: PropTypes.bool,
   overlayForeground: PropTypes.string,
   columns: PropTypes.arrayOf(PropTypes.object),
+  blockData: PropTypes.object,
 };
 
 export const ProcergsGlobalFooterBlock = ({ data, metadata }) => {
@@ -137,6 +152,7 @@ export const ProcergsGlobalFooterBlock = ({ data, metadata }) => {
 
   return (
     <LegacyGovrsFooter
+      blockData={data}
       allowOverlay={data?.allowOverlay !== false}
       columns={data?.customLinks ? mapFooterColumns(data.columns) : undefined}
       overlayForeground={regionProps.overlayForeground}

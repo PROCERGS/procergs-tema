@@ -1030,7 +1030,9 @@ body.cms-ui .block.procergsSection {
     color: var(--procergs-overlay-footer-foreground, #ffffff);
   }
 
-  .procergs-footer-wrapper.allows-group-overlay .govrs-footer {
+  .procergs-footer-wrapper.allows-group-overlay .govrs-footer,
+  .global-blocks-region-footer:has(.procergs-footer-wrapper.allows-group-overlay)
+    .govrs-footer-terms {
     background: transparent;
     color: var(--procergs-overlay-footer-foreground, #ffffff);
     --govrs-color-text-inverse: var(

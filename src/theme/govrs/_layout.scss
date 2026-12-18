@@ -749,11 +749,14 @@ body.cms-ui {
   }
 
   .govrs-footer__sublist a:hover,
-  .govrs-footer__subitem:hover,
-  .govrs-footer__license-link:hover {
+  .govrs-footer__subitem:hover {
     color: var(--govrs-color-brand-primary-soft-alt, #e6f2ea);
     text-decoration: underline;
   }
+}
+
+.procergs-footer-wrapper .govrs-footer .govrs-footer__socials > a:hover {
+  color: inherit;
 }
 
 .procergs-footer-wrapper .govrs-footer .govrs-footer__header > a {

@@ -81,7 +81,7 @@ const columnsEditor = (columns = []) => ({
   },
 });
 
-const FooterBlockSchema = ({ intl, data }) => ({
+const FooterBlockSchema = ({ intl, data, profiles = [] }) => ({
   title: intl.formatMessage(messages.footer),
   description: intl.formatMessage(messages.description),
   fieldsets: [
@@ -91,12 +91,57 @@ const FooterBlockSchema = ({ intl, data }) => ({
       fields: data?.customLinks ? ['customLinks', 'columns'] : ['customLinks'],
     },
     {
+      id: 'logos',
+      title: 'Imagens do rodapé',
+      fields: [
+        'logoMode',
+        ...(data?.logoMode === 'custom' ? ['logo', 'logoAlt'] : []),
+        'images',
+      ],
+    },
+    {
+      id: 'social',
+      title: 'Redes sociais',
+      fields: ['socialNetworks'],
+    },
+    {
       id: 'behavior',
       title: intl.formatMessage(messages.behavior),
       fields: ['allowOverlay'],
     },
   ],
   properties: {
+    socialNetworks: {
+      title: 'Redes exibidas no rodapé',
+      description: profiles.length
+        ? 'Selecione as redes na ordem de exibição.'
+        : 'Cadastre as URLs em Configurações do site → Mídias sociais.',
+      widget: 'select',
+      type: 'array',
+      isMulti: true,
+      noValueOption: true,
+      disabled: !profiles.length,
+      choices: profiles.map(({ id, title }) => [id, title]),
+    },
+    logoMode: {
+      title: 'Imagem superior esquerda',
+      choices: [
+        ['default', 'Logo do Estado (padrão)'],
+        ['none', 'Sem imagem'],
+        ['custom', 'Imagem personalizada'],
+      ],
+      default: 'default',
+      noValueOption: false,
+    },
+    logo: { title: 'Imagem personalizada', widget: 'image' },
+    logoAlt: { title: 'Texto alternativo' },
+    images: {
+      ...list('Imagens inferiores à direita', 'Adicionar imagem', {
+        image: { title: 'Imagem', widget: 'image' },
+        title: { title: 'Texto alternativo' },
+      }),
+      description: 'Arraste as imagens para alterar a ordem.',
+    },
     customLinks: {
       title: 'Personalizar links',
       description: 'Desative para usar os links da navegação do site.',

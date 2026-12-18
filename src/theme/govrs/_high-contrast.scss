@@ -15,6 +15,13 @@ html[data-govrs-contrast='high'] {
 :root:is(.high-contrast, [data-govrs-contrast='high']) {
   --govrs-color-neutral-text-subtle: var(--govrs-color-contrast-muted);
 
+  .govrs-footer {
+    a:is(:hover, :focus-visible),
+    .govrs-footer__subitem:hover {
+      color: var(--govrs-color-contrast-foreground, #fff);
+    }
+  }
+
   body.public-ui {
     .documentFirstHeading {
       border-bottom-color: var(--govrs-color-border-emphasis);

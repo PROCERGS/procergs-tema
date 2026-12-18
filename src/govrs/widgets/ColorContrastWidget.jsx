@@ -135,6 +135,55 @@ OpacityField.propTypes = {
   onChange: PropTypes.func.isRequired,
 };
 
+export const BackgroundLightnessWidget = ({
+  id,
+  title,
+  value = 0,
+  onChange,
+}) => {
+  const label =
+    value === 0
+      ? 'Original'
+      : `${Math.abs(value)}% mais ${value < 0 ? 'escuro' : 'claro'}`;
+  return (
+    <div className="field govrs-color-contrast-widget">
+      <div className="govrs-color-contrast-widget__opacity">
+        <label htmlFor={id}>{title}</label>
+        <input
+          id={id}
+          type="range"
+          min="-50"
+          max="50"
+          step="1"
+          value={value}
+          aria-valuetext={label}
+          onChange={(event) => onChange(id, Number(event.target.value))}
+        />
+        <output htmlFor={id}>{label}</output>
+        <div className="govrs-color-contrast-widget__opacity-presets">
+          {['Mais escuro', 'Original', 'Mais claro'].map((text, index) => (
+            <button
+              key={text}
+              type="button"
+              className="govrs-color-contrast-widget__opacity-preset"
+              onClick={() => onChange(id, (index - 1) * 20)}
+            >
+              {text}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+BackgroundLightnessWidget.propTypes = {
+  id: PropTypes.string.isRequired,
+  title: PropTypes.string.isRequired,
+  value: PropTypes.number,
+  onChange: PropTypes.func.isRequired,
+};
+
 const ColorContrastWidget = ({
   id,
   title,
