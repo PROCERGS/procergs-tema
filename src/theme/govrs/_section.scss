@@ -385,6 +385,14 @@ body.cms-ui .block.procergsSection {
     max-width: 100% !important;
     container: procergs-nested-group / inline-size;
     padding-inline: var(--govrs-space-scale-3, 0.75rem);
+
+    > .procergs-text-typography > p,
+    > .blocks-form .procergs-text-typography [data-slate-editor] > p {
+      padding-inline: var(
+        --procergs-grid-column-gutter,
+        var(--govrs-space-scale-2, 0.5rem)
+      );
+    }
   }
 
   > .govrs-section-block__content > .column {
