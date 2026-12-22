@@ -1,10 +1,9 @@
 import React from 'react';
 import PropTypes from 'prop-types';
-import cx from 'classnames';
 import { useHistory } from 'react-router-dom';
 import { List } from '@procergs/react-govrs-ds';
 import { getListingVariation } from './getListingVariation';
-import { getListVariantProps } from './getListVariantProps';
+import { getListClassName, getListVariantProps } from './getListVariantProps';
 import { normalizeListItems } from './normalizeListItems';
 import {
   getListingItemHrefFromEvent,
@@ -57,13 +56,7 @@ const ListingVariationTemplate = ({ id, items, isEditMode, ...data }) => {
       <List
         {...listProps}
         items={listItems}
-        className={cx('govrs-listing-block__list', {
-          'govrs-listing-block__list--media-left':
-            listProps.mediaPosition === 'left',
-          'govrs-listing-block__list--show-tags':
-            variation === 'default' && Boolean(listingData.showTags),
-          'govrs-listing-block__list--clickable': isClickableDefault,
-        })}
+        className={getListClassName(listingData, listProps, isClickableDefault)}
       />
     </div>
   );

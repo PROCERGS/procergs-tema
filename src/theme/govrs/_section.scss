@@ -1,3 +1,13 @@
+@mixin procergs-section-spacing-presets {
+  &.govrs-section-block--spacing-compact {
+    --procergs-section-padding-block: var(--govrs-space-scale-5, 1.25rem);
+  }
+
+  &.govrs-section-block--spacing-spacious {
+    --procergs-section-padding-block: var(--govrs-space-section-spacious, 5rem);
+  }
+}
+
 .block.procergsSection,
 .block.gridBlock.govrs-grid-background-block {
   --procergs-section-content-width: var(
@@ -24,13 +34,7 @@
     background: var(--procergs-section-background, transparent);
   }
 
-  &.govrs-section-block--spacing-compact {
-    --procergs-section-padding-block: var(--govrs-space-scale-5, 1.25rem);
-  }
-
-  &.govrs-section-block--spacing-spacious {
-    --procergs-section-padding-block: var(--govrs-space-section-spacious, 5rem);
-  }
+  @include procergs-section-spacing-presets;
 
   &.govrs-section-block--width-narrow {
     --procergs-section-content-width: 40rem;
@@ -202,6 +206,56 @@
 
   a:not(.ui.button) {
     color: inherit;
+  }
+}
+
+body.public-ui:not(.cms-ui):not(.global-region-editing) {
+  // Painted sections use their content padding instead of a second outer gap.
+  #page-document
+    > .block:is(.procergsSection, .gridBlock.govrs-grid-background-block):is(
+      .govrs-section-block--color,
+      .govrs-section-block--image,
+      .govrs-section-block--video
+    ) {
+    padding-block: 0;
+
+    --procergs-section-padding-block: var(--procergs-block-edge-padding);
+
+    @include procergs-section-spacing-presets;
+  }
+}
+
+// A parent with a background supplies the default vertical padding.
+// Limit this to direct children so deeper Groups keep their own spacing.
+body.public-ui:not(.cms-ui):not(.global-region-editing)
+  .block:is(
+    .govrs-section-block--color,
+    .govrs-section-block--image,
+    .govrs-section-block--video
+  ):not(.govrs-section-block--editing) {
+  &.procergsSection > .govrs-section-block__content,
+  &.gridBlock.govrs-grid-background-block
+    > .govrs-section-block__content
+    > .ui.grid
+    > .column {
+    > .procergsSection.govrs-section-block--none.govrs-section-block--spacing-default:not(
+        .govrs-section-block--editing
+      ) {
+      --procergs-section-padding-block: 0px;
+    }
+  }
+}
+
+// All Group spacing presets already provide vertical padding.
+body.public-ui:not(.cms-ui):not(.global-region-editing)
+  .block.procergsSection:not(.govrs-section-block--editing)
+  > .govrs-section-block__content {
+  > :first-child {
+    margin-block-start: 0;
+  }
+
+  > :last-child {
+    margin-block-end: 0;
   }
 }
 
@@ -465,6 +519,27 @@ body.cms-ui .block.procergsSection {
   &.govrs-section-block--image,
   &.govrs-section-block--video {
     --procergs-section-padding-block: var(--govrs-space-scale-7-5, 2.5rem);
+  }
+
+  // A Group already supplies vertical padding for a grid without a background.
+  &.govrs-section-block--color,
+  &.govrs-section-block--image,
+  &.govrs-section-block--video,
+  .block.procergsSection:not(.govrs-section-block--editing)
+    > .govrs-section-block__content
+    > &.govrs-section-block--none {
+    body.public-ui:not(.cms-ui):not(.global-region-editing)
+      &:not(.govrs-section-block--editing)
+      > .govrs-section-block__content {
+      > .headline:first-child {
+        margin-block-start: 0;
+      }
+
+      // Each column renders one block, optionally followed by dividers.
+      > .ui.grid > .column > :first-child {
+        margin-block: 0;
+      }
+    }
   }
 
   > .govrs-section-block__content {
@@ -995,6 +1070,19 @@ body.cms-ui .block.procergsSection {
     }
   }
 
+  // Move the border only when the first group really hosts the header.
+  &:has(.procergs-header-wrapper.allows-group-overlay.has-bottom-line):has(
+    #page-document > .block.procergsSection:first-child
+  ) {
+    .procergs-header-wrapper.has-bottom-line {
+      border-bottom: 0;
+    }
+
+    #page-document > .block.procergsSection:first-child {
+      border-bottom: var(--procergs-header-line);
+    }
+  }
+
   #page-document
     > .block.procergsSection:first-child
     .govrs-section-block__content {
@@ -1019,6 +1107,7 @@ body.cms-ui .block.procergsSection {
   }
 
   #page-document > .block.procergsSection:last-child {
+    padding-bottom: 0;
     margin-bottom: 0;
   }
 

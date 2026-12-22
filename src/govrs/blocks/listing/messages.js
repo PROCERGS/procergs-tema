@@ -121,7 +121,7 @@ const messages = defineMessages({
   },
   showCardAction: {
     id: 'Show card action link',
-    defaultMessage: 'Show card action link',
+    defaultMessage: 'Exibir link “Ler mais”',
   },
   showTags: {
     id: 'Show tags',
@@ -131,27 +131,42 @@ const messages = defineMessages({
     id: 'Number of tags',
     defaultMessage: 'Number of tags',
   },
-  cardOverflow: {
-    id: 'Card overflow',
-    defaultMessage: 'Quando os cartões não cabem',
+  totalLimit: {
+    id: 'Listing total limit',
+    defaultMessage: 'Limite total de itens',
   },
-  cardOverflowWrap: {
-    id: 'Wrap to next row',
-    defaultMessage: 'Quebrar linha',
+  pageSize: {
+    id: 'Listing page size',
+    defaultMessage: 'Itens por página',
   },
-  cardOverflowGridDescription: {
-    id: 'Card overflow in Grid description',
+  resultsSettings: {
+    id: 'Listing results settings',
+    defaultMessage: 'Conteúdo e paginação',
+  },
+  itemDetails: {
+    id: 'Listing item details',
+    defaultMessage: 'Detalhes dos itens',
+  },
+  cardImageLayout: {
+    id: 'Listing card image layout',
+    defaultMessage: 'Imagem do cartão',
+  },
+  cardImageLayoutHint: {
+    id: 'Listing card image layout hint',
     defaultMessage:
-      'No Grid, os cartões que excedem o limite passam para a próxima linha.',
+      'Contida mantém as margens. Justificada ocupa toda a largura, encostada no topo do cartão.',
   },
-  cardOverflowScroll: {
-    id: 'Horizontal scroll',
-    defaultMessage: 'Horizontal scroll',
+  imageContained: {
+    id: 'Listing card image contained',
+    defaultMessage: 'Contida',
+  },
+  imageJustified: {
+    id: 'Listing card image justified',
+    defaultMessage: 'Justificada',
   },
   cardPerRowGridDescription: {
     id: 'Preferred cards per row in Grid description',
-    defaultMessage:
-      'O Grid exibe até {maximum} por linha, conforme o espaço disponível. Sua preferência é mantida ao adicionar ou remover colunas.',
+    defaultMessage: 'Neste Grid cabem até {maximum} cartões por linha.',
   },
   card: {
     id: 'Card',

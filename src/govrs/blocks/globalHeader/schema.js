@@ -46,20 +46,31 @@ const HeaderBlockSchema = ({ intl, data }) => {
               ...(isSecretariat ? ['subtitle', 'allowOverlay'] : []),
             ],
       },
-      ...(isDefault2
-        ? [
-            {
-              id: 'appearance',
-              title: intl.formatMessage(messages.appearance),
-              fields: [
+      {
+        id: 'appearance',
+        title: intl.formatMessage(messages.appearance),
+        fields: [
+          ...(isDefault2
+            ? [
                 'logoBackgroundColor',
                 'logoBackgroundOpacity',
                 'menuBackgroundColor',
                 'menuBackgroundOpacity',
-              ],
-            },
-          ]
-        : []),
+              ]
+            : []),
+          'showBottomLine',
+          ...(data?.showBottomLine
+            ? [
+                'bottomLineScope',
+                'bottomLineThickness',
+                'bottomLineColorMode',
+                ...(data.bottomLineColorMode === 'custom'
+                  ? ['bottomLineColor']
+                  : []),
+              ]
+            : []),
+        ],
+      },
       ...(!isSecretariat
         ? [
             {
@@ -126,6 +137,44 @@ const HeaderBlockSchema = ({ intl, data }) => {
         minimum: 0,
         maximum: 1,
         default: 0.78,
+      },
+      showBottomLine: {
+        title: 'Exibir linha inferior',
+        description:
+          'Quando o cabeçalho estiver sobreposto a um Grupo, a linha aparecerá na base do Grupo.',
+        type: 'boolean',
+        default: false,
+      },
+      bottomLineScope: {
+        title: 'Exibir em',
+        choices: [
+          ['all', 'Todas as páginas'],
+          ['home', 'Somente na página inicial'],
+          ['internal', 'Somente nas páginas internas'],
+        ],
+        default: 'all',
+      },
+      bottomLineThickness: {
+        title: 'Espessura',
+        choices: [
+          ['thin', 'Fina (2 px)'],
+          ['medium', 'Média (4 px)'],
+          ['thick', 'Grossa (6 px)'],
+        ],
+        default: 'medium',
+      },
+      bottomLineColorMode: {
+        title: 'Cor da linha',
+        choices: [
+          ['primary', 'Cor primária do site'],
+          ['custom', 'Personalizada'],
+        ],
+        default: 'primary',
+      },
+      bottomLineColor: {
+        title: 'Cor personalizada',
+        widget: 'color_input',
+        default: '#1a7235',
       },
       allowOverlay: {
         title: intl.formatMessage(messages.allowOverlay),
