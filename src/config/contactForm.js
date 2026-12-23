@@ -1,7 +1,24 @@
 import ContactForm from '@plone/volto/components/theme/ContactForm/ContactForm';
-import NotFound from '@plone/volto/components/theme/NotFound/NotFound';
+import React from 'react';
+import { Redirect } from 'react-router-dom';
+
+const contactFormNonContentRoute = /\/fale-conosco\/?$/;
+
+const LegacyContactFormRedirect = () =>
+  React.createElement(Redirect, {
+    to: '/fale-conosco',
+  });
 
 const configureContactForm = (config) => {
+  config.settings.nonContentRoutes = [
+    ...config.settings.nonContentRoutes,
+    contactFormNonContentRoute,
+  ];
+  config.settings.nonContentRoutesPublic = [
+    ...config.settings.nonContentRoutesPublic,
+    contactFormNonContentRoute,
+  ];
+
   config.addonRoutes = [
     ...(config.addonRoutes || []),
     {
@@ -12,7 +29,7 @@ const configureContactForm = (config) => {
     {
       path: '/contact-form',
       exact: true,
-      component: NotFound,
+      component: LegacyContactFormRedirect,
     },
   ];
 
