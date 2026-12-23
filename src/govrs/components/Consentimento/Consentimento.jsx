@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import config from '@plone/volto/registry';
+import { useLocation } from 'react-router-dom';
 import {
   CONSENT_CATEGORIES,
   getAcceptedPreferences,
@@ -13,12 +14,14 @@ const FOCUSABLE =
   'a[href], button:not([disabled]), input:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
 const Consentimento = () => {
+  const { pathname } = useLocation();
   const [visible, setVisible] = useState(false);
   const [view, setView] = useState('summary');
   const [preferences, setPreferences] = useState(getDefaultPreferences);
   const dialogRef = useRef(null);
   const settings = config.settings.procergsConsentimento || {};
   const privacyUrl = settings.privacyPolicyUrl || '/politica-de-privacidade';
+  const showBanner = visible && !/^\/termos\/?$/.test(pathname);
 
   useEffect(() => {
     let cancelled = false;
@@ -34,15 +37,15 @@ const Consentimento = () => {
   }, []);
 
   useEffect(() => {
-    if (!visible) return undefined;
+    if (!showBanner) return undefined;
     const previous = document.activeElement;
     dialogRef.current?.focus();
     return () => previous?.focus?.();
-  }, [visible]);
+  }, [showBanner]);
 
   useEffect(() => {
-    if (visible) dialogRef.current?.focus();
-  }, [view, visible]);
+    if (showBanner) dialogRef.current?.focus();
+  }, [view, showBanner]);
 
   const close = useCallback((value) => {
     saveConsent(value);
@@ -71,7 +74,7 @@ const Consentimento = () => {
     }
   };
 
-  if (!visible) return null;
+  if (!showBanner) return null;
 
   const isSettings = view === 'settings';
 
