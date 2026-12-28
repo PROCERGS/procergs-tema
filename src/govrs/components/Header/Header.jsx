@@ -19,6 +19,7 @@ import toHexColor from '../../helpers/toHexColor';
 import { createDefaultHeaderRegion } from '../../../config/globalRegionDefaults';
 import getHeaderLine from '../../blocks/globalHeader/getHeaderLine';
 import { getQuickLinks } from '../../blocks/globalHeader/quickLinks';
+import { getHeaderButton } from '../../blocks/globalHeader/schema';
 import ProcergsLogo from './ProcergsLogo';
 import QuickLinksHeader from './QuickLinksHeader';
 import SecretariatHeader, {
@@ -249,6 +250,7 @@ export const LegacyGovrsHeader = ({
   isEditMode = false,
   showLogo = true,
   showTitle = true,
+  button,
   variation = 'default',
   quickLinks = [],
   subtitle,
@@ -688,6 +690,8 @@ export const LegacyGovrsHeader = ({
           menuOpen={menuOpen}
           onMenuOpenChange={setMenuOpen}
           links={quickLinks}
+          button={button}
+          isEditMode={isEditMode}
           searchActive={searchActive}
           onSearchActiveChange={setSearchActive}
           onSearch={handleSearch}
@@ -738,6 +742,7 @@ LegacyGovrsHeader.propTypes = {
     'quickLinks',
   ]),
   quickLinks: PropTypes.arrayOf(PropTypes.object),
+  button: PropTypes.object,
   subtitle: PropTypes.string,
   logoBackgroundColor: PropTypes.oneOfType([
     PropTypes.string,
@@ -771,6 +776,7 @@ export const ProcergsGlobalHeaderBlock = (props) => {
       isEditMode={isEditMode}
       showLogo={data?.showLogo !== false}
       showTitle={data?.showTitle !== false}
+      button={getHeaderButton(data)}
       variation={data?.variation || 'default'}
       quickLinks={
         data?.variation === 'quickLinks' ? getQuickLinks(data) : undefined
@@ -797,6 +803,7 @@ ProcergsGlobalHeaderBlock.propTypes = {
     bottomLineColor: PropTypes.string,
     showLogo: PropTypes.bool,
     showTitle: PropTypes.bool,
+    showButton: PropTypes.bool,
     variation: PropTypes.oneOf([
       'default',
       'default2',
