@@ -9,27 +9,57 @@ export * from '@plone/volto-original/helpers/Html/Html';
 const isIcon = (node) =>
   node.type === 'link' && node.props.rel?.split(/\s+/).includes('icon');
 
+const isTouchIcon = (node) =>
+  node.type === 'link' &&
+  ['apple-touch-icon', 'apple-touch-icon-precomposed'].includes(node.props.rel);
+
 export default class Html extends VoltoHtml {
   render() {
     const html = super.render();
     const children = React.Children.map(html.props.children, (child) => {
       if (child.type !== 'head') return child;
 
-      // Keep favicon links explicitly supplied by a site through Helmet.
       const elements = React.Children.toArray(child.props.children).filter(
         (node) =>
-          !isIcon(node) ||
-          node.props['data-react-helmet'] ||
-          !['/favicon.ico', '/icon.svg'].includes(node.props.href),
+          !isTouchIcon(node) &&
+          (!isIcon(node) ||
+            node.props['data-react-helmet'] ||
+            !['/favicon.ico', '/icon.svg'].includes(node.props.href)),
+      );
+      const version =
+        this.props.store.getState().site?.data?.['procergs.favicon_version'];
+      const siteIcon = version
+        ? `/++api++/@@site-touch-icon.png?v=${encodeURIComponent(version)}`
+        : null;
+      elements.push(
+        <link
+          key="procergs-touch-icon"
+          rel="apple-touch-icon"
+          sizes="180x180"
+          href={siteIcon || '/apple-touch-icon.png'}
+        />,
       );
       if (!elements.some(isIcon)) {
         elements.push(
           <link
             key="procergs-favicon"
             rel="icon"
-            href={config.settings.procergsFavicon}
+            href={siteIcon || config.settings.procergsFavicon}
           />,
         );
+        if (!siteIcon) {
+          for (const size of [32, 128, 512]) {
+            elements.push(
+              <link
+                key={`favicon-${size}`}
+                rel="icon"
+                type="image/png"
+                sizes={`${size}x${size}`}
+                href={`/favicon-${size}.png`}
+              />,
+            );
+          }
+        }
       }
       return React.cloneElement(child, {}, elements);
     });

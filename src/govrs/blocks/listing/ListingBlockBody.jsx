@@ -15,7 +15,7 @@ import {
   isDsListingVariation,
   resolveListingVariationConfig,
 } from './getListingVariation';
-import { getListVariantProps } from './getListVariantProps';
+import { getListClassName, getListVariantProps } from './getListVariantProps';
 import { getGridColumnCount } from './gridRules';
 import { normalizeListItems } from './normalizeListItems';
 import { buildFileListingQuery } from './fileCriteria';
@@ -135,13 +135,7 @@ const ListingBlockBody = withQuerystringResults((props) => {
         <List
           {...listProps}
           items={items}
-          className={cx('govrs-listing-block__list', {
-            'govrs-listing-block__list--media-left':
-              listProps.mediaPosition === 'left',
-            'govrs-listing-block__list--show-tags':
-              variationId === 'default' && Boolean(data.showTags),
-            'govrs-listing-block__list--clickable': isClickableDefault,
-          })}
+          className={getListClassName(data, listProps, isClickableDefault)}
         />
       );
     } else if (ListingBodyTemplate) {

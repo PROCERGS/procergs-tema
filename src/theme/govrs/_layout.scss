@@ -144,6 +144,10 @@ body > .barra-estado-host {
   position: relative;
   width: 100%;
 
+  &.has-bottom-line {
+    border-bottom: var(--procergs-header-line);
+  }
+
   &.is-logo-hidden .govrs-header__logo-link,
   &.is-title-hidden .govrs-header__title {
     display: none;
@@ -834,4 +838,50 @@ body.cms-ui .procergs-footer-wrapper {
         0px
       )
   );
+}
+
+// Each adjacent block contributes its own vertical padding.
+// Groups and grids manage the spacing of their own children.
+body.public-ui:not(.cms-ui):not(.global-region-editing) {
+  --procergs-block-edge-padding: 30px;
+
+  @media (min-width: 48rem) {
+    --procergs-block-edge-padding: 60px;
+  }
+
+  #page-document > .block {
+    --procergs-block-end-space: 1em;
+    --procergs-block-inset: 0px;
+
+    margin-bottom: 0;
+    padding-bottom: calc(
+      var(--procergs-block-inset) + var(--procergs-block-end-space)
+    );
+
+    // Preserve Pastanaga's vertical padding on teasers.
+    &.teaser {
+      --procergs-block-inset: 25px;
+    }
+
+    &:has(+ .block) {
+      --procergs-block-end-space: var(--procergs-block-edge-padding);
+    }
+
+    & + .block {
+      padding-top: calc(
+        var(--procergs-block-inset) + var(--procergs-block-edge-padding)
+      );
+    }
+  }
+
+  // Transfer the segment's bottom padding (1em) and margin (1rem)
+  // only when the page ends in a block.
+  .ui.basic.segment.content-area:has(#page-document > .block:last-child) {
+    margin-bottom: 0;
+    padding-bottom: 0;
+
+    #page-document > .block:last-child {
+      --procergs-block-end-space: calc(2em + 1rem);
+    }
+  }
 }

@@ -10,8 +10,8 @@ const messages = defineMessages({
     defaultMessage: 'Configuration',
   },
   appearance: {
-    id: 'procergs.globalHeader.appearance',
-    defaultMessage: 'Default 2 appearance',
+    id: 'Appearance',
+    defaultMessage: 'Appearance',
   },
   variation: {
     id: 'Header variation',

@@ -1,3 +1,4 @@
+import cx from 'classnames';
 import { getListingVariation } from './getListingVariation';
 import { getGridListingMaxPerRow } from './gridRules';
 
@@ -50,3 +51,13 @@ export const getListVariantProps = (data = {}, gridColumns) => {
     }
   }
 };
+
+export const getListClassName = (data, listProps, clickable) =>
+  cx('govrs-listing-block__list', {
+    'govrs-listing-block__list--justified':
+      listProps.variant === 'card' && data.cardImageLayout === 'justified',
+    'govrs-listing-block__list--media-left': listProps.mediaPosition === 'left',
+    'govrs-listing-block__list--show-tags':
+      listProps.variant === 'default' && Boolean(data.showTags),
+    'govrs-listing-block__list--clickable': clickable,
+  });

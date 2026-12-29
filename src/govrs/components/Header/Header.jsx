@@ -17,6 +17,7 @@ import {
 import resolveBranding from '../../../helpers/resolveBranding';
 import toHexColor from '../../helpers/toHexColor';
 import { createDefaultHeaderRegion } from '../../../config/globalRegionDefaults';
+import getHeaderLine from '../../blocks/globalHeader/getHeaderLine';
 import { getQuickLinks } from '../../blocks/globalHeader/quickLinks';
 import { getHeaderButton } from '../../blocks/globalHeader/schema';
 import ProcergsLogo from './ProcergsLogo';
@@ -245,6 +246,7 @@ HeaderVariant2.propTypes = {
 
 export const LegacyGovrsHeader = ({
   allowOverlay = true,
+  bottomLine,
   isEditMode = false,
   showLogo = true,
   showTitle = true,
@@ -625,6 +627,7 @@ export const LegacyGovrsHeader = ({
       ref={headerRef}
       className={cx('procergs-header-wrapper', {
         'allows-group-overlay': allowOverlay,
+        'has-bottom-line': Boolean(bottomLine),
         'is-logo-hidden': !showLogo,
         'is-title-hidden': isDefault2 || !showTitle,
         'is-variation-default2': isDefault2,
@@ -719,11 +722,15 @@ export const LegacyGovrsHeader = ({
           showScrollTopButton
         />
       )}
+      {bottomLine && (
+        <style>{`body { --procergs-header-line: ${bottomLine}; }`}</style>
+      )}
     </HeaderWrapper>
   );
 };
 
 LegacyGovrsHeader.propTypes = {
+  bottomLine: PropTypes.string,
   allowOverlay: PropTypes.bool,
   isEditMode: PropTypes.bool,
   showLogo: PropTypes.bool,
@@ -760,10 +767,12 @@ LegacyGovrsHeader.propTypes = {
 export const ProcergsGlobalHeaderBlock = (props) => {
   const { data, pathname, path, metadata, isEditMode } = props;
   const regionProps = metadata?.globalRegionProps || {};
+  const location = useLocation();
 
   return (
     <LegacyGovrsHeader
       allowOverlay={data?.allowOverlay !== false}
+      bottomLine={getHeaderLine(data, location.pathname)}
       isEditMode={isEditMode}
       showLogo={data?.showLogo !== false}
       showTitle={data?.showTitle !== false}
@@ -787,6 +796,11 @@ ProcergsGlobalHeaderBlock.propTypes = {
   isEditMode: PropTypes.bool,
   data: PropTypes.shape({
     allowOverlay: PropTypes.bool,
+    showBottomLine: PropTypes.bool,
+    bottomLineScope: PropTypes.string,
+    bottomLineThickness: PropTypes.string,
+    bottomLineColorMode: PropTypes.string,
+    bottomLineColor: PropTypes.string,
     showLogo: PropTypes.bool,
     showTitle: PropTypes.bool,
     showButton: PropTypes.bool,

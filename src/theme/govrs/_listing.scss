@@ -222,6 +222,46 @@
     }
   }
 
+  // Keep the DS padding around text, extending only the cover to the edges.
+  .govrs-listing-block__list--justified .govrs-card {
+    --listing-card-inset: var(--govrs-space-scale-3, 0.75rem);
+
+    &.large {
+      --listing-card-inset: var(--govrs-space-scale-5, 1.25rem);
+    }
+
+    &.govrs-card-icon {
+      max-height: none;
+    }
+
+    // Post and list cards put the image beside the title and menu.
+    > .govrs-card-header:has(> img) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+    }
+
+    > .govrs-card-image,
+    > .govrs-card-icon-img,
+    > .govrs-card-header > img {
+      grid-column: 1 / -1;
+      flex-shrink: 0;
+      width: calc(100% + 2 * var(--listing-card-inset));
+      max-width: none;
+      height: auto;
+      max-height: none;
+      aspect-ratio: 16 / 9;
+      margin-inline: calc(-1 * var(--listing-card-inset));
+      margin-top: calc(-1 * var(--listing-card-inset));
+      border-radius: 0;
+      object-fit: cover;
+    }
+
+    > .govrs-card-icon-img,
+    > .govrs-card-header > img {
+      margin-bottom: var(--listing-card-inset);
+    }
+  }
+
   &.card .govrs-card-header {
     h3,
     .govrs-card-copy,

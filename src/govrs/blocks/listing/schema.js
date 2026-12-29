@@ -1,5 +1,5 @@
 import messages from './messages';
-import { getAppearanceFields } from './getAppearanceFields';
+import { getAppearanceFields, getItemFields } from './getAppearanceFields';
 import { getListingVariation } from './getListingVariation';
 import { getGridColumnCount, getGridListingMaxPerRow } from './gridRules';
 
@@ -14,7 +14,6 @@ export const ListingBlockSchema = ({
   gridColumns: gridColumnsProp,
 }) => {
   const variation = getListingVariation(data);
-  const appearanceFields = getAppearanceFields(variation, data);
   const gridColumns = getGridColumnCount(gridColumnsProp);
   const isInGrid = Boolean(gridColumns);
   const maxPerRow = getGridListingMaxPerRow({
@@ -24,6 +23,11 @@ export const ListingBlockSchema = ({
   });
   const isCard = variation === 'card';
   const forceMediaAbove = variation === 'default' && gridColumns > 2;
+  const appearanceFields = getAppearanceFields(variation, data, {
+    maxPerRow,
+    forceMediaAbove,
+  });
+  const itemFields = getItemFields(variation, data);
 
   return {
     title: intl.formatMessage(messages.listing),
@@ -31,18 +35,24 @@ export const ListingBlockSchema = ({
       {
         id: 'default',
         title: intl.formatMessage(messages.content),
-        fields: ['headline', 'headlineTag', 'querystring'],
+        fields: ['headline', ...(data.headline?.trim() ? ['headlineTag'] : [])],
       },
-      ...(appearanceFields.length > 0
-        ? [
-            {
-              id: 'appearance',
-              title: intl.formatMessage(messages.appearance),
-              fields: appearanceFields,
-            },
-          ]
-        : []),
-    ],
+      {
+        id: 'content',
+        title: intl.formatMessage(messages.resultsSettings),
+        fields: ['querystring'],
+      },
+      {
+        id: 'appearance',
+        title: intl.formatMessage(messages.appearance),
+        fields: appearanceFields,
+      },
+      {
+        id: 'details',
+        title: intl.formatMessage(messages.itemDetails),
+        fields: itemFields,
+      },
+    ].filter(({ fields }) => fields.length > 0),
     properties: {
       headline: {
         title: intl.formatMessage(messages.headline),
@@ -129,7 +139,7 @@ export const ListingBlockSchema = ({
           isCard ? messages.perRow : messages.itemsPerRow,
         ),
         type: 'number',
-        default: isCard ? 3 : (maxPerRow ?? 3),
+        default: isCard ? 3 : maxPerRow ?? 3,
         minimum: 1,
         ...(!isCard && maxPerRow ? { maximum: maxPerRow } : {}),
         description: isInGrid
@@ -140,29 +150,26 @@ export const ListingBlockSchema = ({
             : intl.formatMessage(messages.perRowGridDescription)
           : undefined,
       },
-      cardOverflow: {
-        title: intl.formatMessage(messages.cardOverflow),
-        description: isInGrid
-          ? intl.formatMessage(messages.cardOverflowGridDescription)
-          : undefined,
-        choices: isInGrid
-          ? [['wrap', intl.formatMessage(messages.cardOverflowWrap)]]
-          : [
-              ['wrap', intl.formatMessage(messages.cardOverflowWrap)],
-              ['scroll', intl.formatMessage(messages.cardOverflowScroll)],
-            ],
-        default: 'wrap',
+      cardImageLayout: {
+        title: intl.formatMessage(messages.cardImageLayout),
+        description: intl.formatMessage(messages.cardImageLayoutHint),
+        choices: [
+          ['contained', intl.formatMessage(messages.imageContained)],
+          ['justified', intl.formatMessage(messages.imageJustified)],
+        ],
+        default: 'contained',
         noValueOption: false,
       },
       cardVariant: {
         title: intl.formatMessage(messages.cardVariant),
         choices: [
+          ['news', intl.formatMessage(messages.news)],
           ['post', intl.formatMessage(messages.post)],
           ['list', intl.formatMessage(messages.list)],
-          ['news', intl.formatMessage(messages.news)],
           ['icon', intl.formatMessage(messages.icon)],
         ],
         default: 'news',
+        noValueOption: false,
       },
       cardSize: {
         title: intl.formatMessage(messages.cardSize),
@@ -171,6 +178,7 @@ export const ListingBlockSchema = ({
           ['large', intl.formatMessage(messages.large)],
         ],
         default: 'small',
+        noValueOption: false,
       },
       showCardAction: {
         title: intl.formatMessage(messages.showCardAction),

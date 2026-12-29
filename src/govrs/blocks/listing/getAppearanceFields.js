@@ -1,34 +1,40 @@
-import { isDsListingVariation } from './getListingVariation';
-
-export const getAppearanceFields = (variation, data) => {
-  if (!isDsListingVariation(variation)) {
-    return [];
-  }
-
+export const getAppearanceFields = (variation, data = {}, grid = {}) => {
+  const perRow = grid.maxPerRow === 1 ? [] : ['perRow'];
   switch (variation) {
-    case 'file':
-      return [];
     case 'link':
-      return ['numbered', 'invert', 'mediaPreset'];
+      return ['mediaPreset', 'numbered', 'invert'];
     case 'card':
-      return [
-        'perRow',
-        'cardOverflow',
-        'cardVariant',
-        'cardSize',
-        'showCardAction',
-        'showTags',
-        ...(data?.showTags ? ['tagsLimit'] : []),
-      ];
-    default:
+      return ['cardVariant', 'cardSize', ...perRow, 'cardImageLayout'];
+    case 'default':
       return [
         'horizontal',
-        ...(data?.horizontal ? ['perRow'] : ['mediaPosition']),
-        'labeled',
-        ...(data?.labeled ? ['collapsible', 'groupBy'] : []),
+        ...(data.horizontal ? perRow : []),
         'mediaPreset',
-        'showTags',
-        ...(data?.showTags ? ['tagsLimit'] : []),
+        ...(!data.horizontal &&
+        !grid.forceMediaAbove &&
+        data.mediaPreset !== 'none'
+          ? ['mediaPosition']
+          : []),
       ];
+    default:
+      return [];
   }
+};
+
+export const getItemFields = (variation, data = {}) => {
+  const tags = ['showTags', ...(data.showTags ? ['tagsLimit'] : [])];
+  if (variation === 'default') {
+    return [
+      'labeled',
+      ...(data.labeled ? ['groupBy', 'collapsible'] : []),
+      ...tags,
+    ];
+  }
+  if (variation !== 'card' || data.cardVariant === 'icon') return [];
+
+  // Only post and list cards render the optional action in the design system.
+  return [
+    ...tags,
+    ...(['post', 'list'].includes(data.cardVariant) ? ['showCardAction'] : []),
+  ];
 };
