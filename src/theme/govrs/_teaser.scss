@@ -39,6 +39,7 @@
   white-space: normal;
 }
 
+.govrs-section-block__content .block.teaser.contained,
 .block.gridBlock .block.teaser,
 .block-editor-gridBlock .block.teaser,
 .block-editor-teaser.contained .block.teaser {
@@ -112,22 +113,43 @@
   }
 }
 
+.govrs-section-block__content .block.teaser {
+  &.has--align--right .teaser-item.default {
+    flex-direction: row-reverse;
+  }
+
+  &.has--align--center .teaser-item.default {
+    flex-direction: column;
+    align-items: center;
+
+    .image-wrapper,
+    .content {
+      flex: none;
+    }
+
+    .content {
+      width: 100%;
+    }
+  }
+}
+
 @container procergs-grid-teaser (max-width: 22rem) {
-  .teaser-item.default {
+  .teaser-item.default,
+  .govrs-section-block__content .block.teaser.contained .teaser-item.default {
     --procergs-teaser-font-size: var(--govrs-font-size-heading-lg);
     --procergs-teaser-line-height: var(--govrs-line-height-heading-lg);
 
     align-items: flex-start;
     flex-direction: column;
-  }
 
-  .teaser-item.default .image-wrapper {
-    width: 100%;
-    max-width: 100%;
-    flex-basis: auto;
-  }
+    .image-wrapper {
+      width: 100%;
+      max-width: 100%;
+      flex-basis: auto;
+    }
 
-  .teaser-item.default .content {
-    width: 100%;
+    .content {
+      width: 100%;
+    }
   }
 }
